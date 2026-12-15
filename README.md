@@ -13,8 +13,11 @@ ROK/                      np. 2022-23
     └── zadN-nazwa/
         ├── zadN.cpp          rozwiązanie C++17 (komentarze po polsku)
         ├── zadN.py           rozwiązanie Python 3 (komentarze po polsku, czyta stdin)
-        ├── wyjasnienie.md    treść, pomysł, kod krok po kroku, złożoność, przykład
-        └── zadN.ipynb        notebook: ten sam opis + kod podzielony na kroki + uruchomienie na przykładzie
+        ├── wyjasnienie.md    treść, intuicja, algorytm, dowód poprawności, przykład krok po kroku,
+        │                     kod, złożoność (czas i pamięć w notacji O) z wykresem, przypadki brzegowe
+        ├── zadN.ipynb        notebook: to samo, kod podzielony na kroki + uruchomienie na przykładzie
+        ├── zadN.pdf          to samo w PDF (do czytania offline)
+        └── zlozonosc.svg     wykres klas złożoności (czas i pamięć)
 ```
 
 ## Uruchamianie
@@ -128,6 +131,7 @@ jupyter notebook zad4.ipynb
 
 ## Status i uwagi
 - **Python**: każde rozwiązanie uruchamiane na przykładzie (wynik widoczny w notebooku i w `wyjasnienie.md`); większość przykładów pochodzi z oryginalnych treści.
+- **PDF** powstały z HTML (KaTeX) drukowanego przez Edge, nie przez LaTeX. **Wykresy złożoności** pokazują klasę rozwiązania na tle klas odniesienia (teoretyczne, nie pomiary czasu).
 - **C++**: pliki **nie były kompilowane ani testowane** (brak `g++` w środowisku autora) – mogą wymagać drobnych poprawek.
 - Pominięte: etap III 2019/20 (odwołany – COVID); etap I 2017/18 i 2018/19 (według plików to matematyka).
 - Niektóre treści są niejednoznaczne – przyjęte interpretacje opisano w sekcji „Uwagi” w `wyjasnienie.md` danego zadania (np. 2023/24 etap I zad. 3, 2022/23 etap I zad. 1, 2025/26 etap III zad. 2).

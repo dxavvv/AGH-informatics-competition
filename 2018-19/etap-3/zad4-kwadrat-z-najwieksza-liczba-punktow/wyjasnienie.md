@@ -1,15 +1,48 @@
 # Zadanie 4: Kwadrat z największą liczbą punktów
 *Etap III, 2018/19*
 
-## Treść
+## 1. Treść
 
 Dane $N\le 10^5$ punktów (współrzędne do $10^6$ co do modułu, powtórzenia dozwolone) i bok $M\le 10^5$. Znaleźć maksymalną liczbę punktów w kwadracie $M\times M$ o bokach równoległych do osi (z brzegiem).
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+10 3
+2 3
+0 9
+3 7
+-2 11
+-2 6
+-3 3
+5 11
+0 4
+5 5
+2 9
+```
+Wyjście:
+```
+3
+```
+
+## 3. Intuicja
+
+Punkt (x,y) leży w kwadracie z dolnym bokiem b ⇔ b∈[y−M,y]; w oknie po x dodajemy +1 na tym przedziale.
+
+## 4. Algorytm
 
 Sortujemy punkty po $x$ i utrzymujemy okno $x_j-x_i\le M$. Punkt $(x,y)$ leży w kwadracie z dolnym bokiem $b$ iff $b\in[y-M,y]$. Po kompresji współrzędnych $y$ dodajemy $+1$ na przedziale w drzewie przedziałowym (dodawanie na przedziale, maksimum globalne); przy wyjściu z okna dodajemy $-1$.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Maksimum w drzewie po wszystkich oknach to największa liczba punktów w jakimkolwiek kwadracie.
+
+## 6. Przykład krok po kroku
+
+Przykład z PDF (M=3) daje 3.
+
+## 7. Kod krok po kroku
 
 Kwadrat o boku M (domknięty, osie równoległe). Punkty sortujemy po x i
 przesuwamy okno x_j - x_i <= M. Dolny bok kwadratu wystarczy wybierać spośród
@@ -68,36 +101,32 @@ def rozwiazanie(m, punkty):
     return wynik
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(N\log N)$ | $O(N)$ |
+| Podejście naiwne (dla każdej pozycji kwadratu zliczanie punktów) | $O(N^2)$ | – |
 
-$O(N\log N)$.
+**Dlaczego tak:** Sortowanie O(N log N), drzewo przedziałowe O(log N) na punkt. Pamięć O(N).
 
-## Przykład
+Zmienna *n*: N – liczba punktów.
 
-Wejście:
-```
-10 3
-2 3
-0 9
-3 7
--2 11
--2 6
--3 3
-5 11
-0 4
-5 5
-2 9
-```
-Wyjście:
-```
-3
-```
+Dla n = 10⁵ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,7·10⁶ operacji, a podejście naiwne (dla każdej pozycji kwadratu zliczanie punktów) – ≈ 1,0·10¹⁰.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Duplikaty punktów; współrzędne ujemne.
 
 ## Pliki
 
-- [`zad4.py`](zad4.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad4.cpp`](zad4.cpp) — rozwiązanie w C++17
-- [`zad4.ipynb`](zad4.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad4.py`](zad4.py) – Python
+- [`zad4.cpp`](zad4.cpp) – C++17
+- [`zad4.ipynb`](zad4.ipynb) – notebook
+- [`zad4.pdf`](zad4.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

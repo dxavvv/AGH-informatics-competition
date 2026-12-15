@@ -1,15 +1,38 @@
 # Zadanie 6: Dekompresja
 *Etap III, 2018/19*
 
-## Treść
+## 1. Treść
 
 Napis skompresowany zawiera fragmenty `[DX]`, gdzie $D$ to cyfra, a $X$ napis (może zawierać zagnieżdżone nawiasy), oznaczające $D$ powtórzeń $X$. Rozpakować napis. Przykład: `c[6ab]c`$\to$`cababababababc`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+c[2[3ab]]c
+```
+Wyjście:
+```
+cababababababc
+```
+
+## 3. Intuicja
+
+Parser rekurencyjny: [DX] = D kopii X.
+
+## 4. Algorytm
 
 Rekurencyjny parser: sekwencja do napotkania `]`; po `[` czytamy cyfrę, rekurencyjnie sekwencję i powielamy ją.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Zagnieżdżenia rozwiązywane od wewnątrz; powielanie stringa jest poprawne.
+
+## 6. Przykład krok po kroku
+
+c[6ab]c: litera c, potem 6 powtórzeń „ab”, potem c ⇒ „cababababababc”.
+
+## 7. Kod krok po kroku
 
 Kompresja: [DX] = D powtórzeń X (D to cyfra, X może zawierać zagnieżdżone [..]).
 Rekurencyjny parser.
@@ -38,26 +61,32 @@ def dekompresuj(s):
     return sekwencja()
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(|\text{wynik}|)$ | $O(|\text{wynik}|)$ |
+| Podejście naiwne (ta sama (rozpakowywanie jest liniowe)) | $O(|\text{wynik}|)$ | – |
 
-Liniowa względem długości wyniku.
+**Dlaczego tak:** Każdy znak wyniku generujemy raz. Pamięć: wynik + stos rekurencji.
 
-## Przykład
+Zmienna *n*: długość rozpakowanego napisu.
 
-Wejście:
-```
-c[2[3ab]]c
-```
-Wyjście:
-```
-cababababababc
-```
+Dla n = 10⁶ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁶ operacji, a podejście naiwne (ta sama (rozpakowywanie jest liniowe)) – ≈ 1,0·10⁶.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Zagnieżdżenie c[2[3ab]]c.
 
 ## Pliki
 
-- [`zad6.py`](zad6.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad6.cpp`](zad6.cpp) — rozwiązanie w C++17
-- [`zad6.ipynb`](zad6.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad6.py`](zad6.py) – Python
+- [`zad6.cpp`](zad6.cpp) – C++17
+- [`zad6.ipynb`](zad6.ipynb) – notebook
+- [`zad6.pdf`](zad6.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

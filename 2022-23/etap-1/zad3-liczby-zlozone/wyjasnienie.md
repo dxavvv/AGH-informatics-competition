@@ -1,17 +1,40 @@
 # Zadanie 3: Liczby złożone
 *Etap I, 2022/23*
 
-## Treść
+## 1. Treść
 
 Do zbudowania liczby w systemie dwójkowym używamy dokładnie $A$ zer i $B$ jedynek ($1\le A,B\le10$), a najstarszy bit to 1. Policzyć, ile takich liczb jest złożonych.
 
 **Przykład:** `3 2` $\Rightarrow$ `3` (18, 20, 24).
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+3 2
+```
+Wyjście:
+```
+3
+```
+
+## 3. Intuicja
+
+Liczby mają ≤20 bitów, więc wystarczy jedno sito.
+
+## 4. Algorytm
 
 Liczby mają $A+B\le20$ bitów, więc są mniejsze od $2^{20}$. Sito Eratostenesa do $2^{A+B}$, potem przegląd wszystkich liczb z najstarszym bitem 1 i dokładnie $B$ jedynkami (w Pythonie: kombinacje pozycji pozostałych $B-1$ jedynek). Liczba $>1$ nie będąca pierwszą jest złożona.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Liczba >1 niebędąca pierwszą jest złożona; kombinacje zapewniają dokładnie B jedynek i najstarszy bit 1.
+
+## 6. Przykład krok po kroku
+
+A=3,B=2: liczby 18,20,24 są złożone ⇒ wynik 3.
+
+## 7. Kod krok po kroku
 
 Liczby binarne z dokładnie A zerami i B jedynkami, zaczynające się od 1.
 Liczymy te, które są złożone. Wszystkie takie liczby to 1 na początku
@@ -38,26 +61,32 @@ def rozwiazanie(a, b):
     return wynik
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(2^{A+B}\log\log 2^{A+B})$ | $O(2^{A+B})$ |
+| Podejście naiwne (test pierwszości dzieleniem próbnym dla każdej liczby) | $O(2^{A+B}\cdot 2^{(A+B)/2})$ | – |
 
-$O(2^{A+B}\log\log)$ dla sita.
+**Dlaczego tak:** Sito Eratostenesa do 2^(A+B) ≈ 10^6; potem przegląd wszystkich liczb o B jedynkach. Pamięć: tablica sita.
 
-## Przykład
+Zmienna *n*: A+B – liczba bitów (≤20).
 
-Wejście:
-```
-3 2
-```
-Wyjście:
-```
-3
-```
+Dla n = 20 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁶ operacji, a podejście naiwne (test pierwszości dzieleniem próbnym dla każdej liczby) – ≈ 1,1·10⁹ (liczone dla n = 30 w wykładniku).
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Liczby 1 i pierwsze nie liczą się jako złożone.
 
 ## Pliki
 
-- [`zad3.py`](zad3.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad3.cpp`](zad3.cpp) — rozwiązanie w C++17
-- [`zad3.ipynb`](zad3.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad3.py`](zad3.py) – Python
+- [`zad3.cpp`](zad3.cpp) – C++17
+- [`zad3.ipynb`](zad3.ipynb) – notebook
+- [`zad3.pdf`](zad3.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

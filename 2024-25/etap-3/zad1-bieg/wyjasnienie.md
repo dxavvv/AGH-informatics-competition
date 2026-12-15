@@ -1,15 +1,47 @@
 # Zadanie 1: Bieg
 *Etap III, 2024/25*
 
-## Treść
+## 1. Treść
 
 Graf nieskierowany ($V\le500$, $E\le5000$) z czasami przejścia $w$ minut. We wioskach o numerach podzielnych przez 7 jest napój: po jego wypiciu czas dalszej drogi skraca się 10-krotnie (kolejne napoje nic nie zmieniają). Wyznaczyć najkrótszy czas z $s$ do $t$ z dokładnością do 0,1 minuty.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+7 9 4 6
+0 1 11
+0 2 8
+0 5 20
+1 3 9
+1 6 12
+2 3 5
+2 4 6
+4 5 10
+5 6 7
+```
+Wyjście:
+```
+16.3
+```
+
+## 3. Intuicja
+
+Stan = (wieś, czy napój wypity). Wypicie zmienia koszt wszystkich dalszych krawędzi 10-krotnie.
+
+## 4. Algorytm
 
 Dijkstra na grafie stanów (wieś, flaga „napój wypity”). Wchodząc do wsi o numerze podzielnym przez 7 ustawiamy flagę. Krawędź kosztuje $w$ (z flagą) lub $10w$ (bez), liczone w dziesiątych częściach minuty – arytmetyka całkowita bez błędów zmiennoprzecinkowych. Wynik: $\min(dist[t][0],dist[t][1])/10$ z jedną cyfrą po przecinku.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Koszty w dziesiątych częściach minuty (całkowite), więc Dijkstra jest dokładna.
+
+## 6. Przykład krok po kroku
+
+Droga 4→2→0→1→6: 6+8+11/10+12/10=16.3.
+
+## 7. Kod krok po kroku
 
 Po wypiciu napoju (we wsi o numerze podzielnym przez 7, pierwszej takiej na
 trasie) czas dalszej drogi maleje 10-krotnie. Dijkstra po stanach
@@ -41,35 +73,32 @@ def rozwiazanie(v, krawedzie, s, t):
     return min(dist[t])
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(E\log V)$ | $O(V+E)$ |
+| Podejście naiwne (przeszukanie wszystkich ścieżek) | $O(V!)$ | – |
 
-$O(E\log V)$.
+**Dlaczego tak:** Dijkstra na grafie stanów 2V wierzchołków, 2E krawędzi, kolejka priorytetowa. Pamięć: lista sąsiedztwa.
 
-## Przykład
+Zmienna *n*: E – liczba krawędzi.
 
-Wejście:
-```
-7 9 4 6
-0 1 11
-0 2 8
-0 5 20
-1 3 9
-1 6 12
-2 3 5
-2 4 6
-4 5 10
-5 6 7
-```
-Wyjście:
-```
-16.3
-```
+Dla n = 5000 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 6,1·10⁴ operacji, a podejście naiwne (przeszukanie wszystkich ścieżek) – ≈ 4,2·10¹⁶³²⁵.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Wsie 0 i inne wielokrotności 7 mają napój; pierwszy napój to ten, który liczy się.
 
 ## Pliki
 
-- [`zad1.py`](zad1.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad1.cpp`](zad1.cpp) — rozwiązanie w C++17
-- [`zad1.ipynb`](zad1.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad1.py`](zad1.py) – Python
+- [`zad1.cpp`](zad1.cpp) – C++17
+- [`zad1.ipynb`](zad1.ipynb) – notebook
+- [`zad1.pdf`](zad1.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

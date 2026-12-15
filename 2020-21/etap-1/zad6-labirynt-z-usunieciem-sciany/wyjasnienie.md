@@ -1,15 +1,42 @@
 # Zadanie 6: Labirynt z usunięciem ściany
 *Etap I, 2020/21*
 
-## Treść
+## 1. Treść
 
 Labirynt $R\times C$ ($\le100$), start $(0,0)$, cel $(R-1,C-1)$ nieosiągalny. W jednym kroku można usunąć jedną ścianę przylegającą do bieżącej pozycji. Policzyć ściany, których usunięcie umożliwia dojście do celu.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+4 6
+..##..
+..##..
+...#..
+..##..
+```
+Wyjście:
+```
+1
+```
+
+## 3. Intuicja
+
+Usunięcie ściany łączy region osiągalny ze startu S z regionem T, z którego da się dojść do celu.
+
+## 4. Algorytm
 
 BFS wyznacza region $S$ osiągalny ze startu i region $T$ pól, z których można dojść do celu ($S\cap T=\emptyset$). Ściana spełnia warunek wtedy i tylko wtedy, gdy sąsiaduje (w 4 kierunkach) z polem z $S$ oraz z polem z $T$. Zliczamy takie ściany.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Ściana pomaga wtedy i tylko wtedy, gdy graniczy jednocześnie z polem z S i polem z T (S∩T=∅).
+
+## 6. Przykład krok po kroku
+
+Jeśli cel jest otoczony ścianami, każda ściana przylegająca jednocześnie do S i T jest liczona.
+
+## 7. Kod krok po kroku
 
 Cel jest nieosiągalny. Liczymy ściany, których usunięcie łączy region
 osiągalny ze startu (S) z regionem, z którego da się dojść do celu (T):
@@ -31,7 +58,6 @@ def region(g, r0, c0):
     return odw
 ```
 
-
 ### `rozwiazanie`
 
 ```python
@@ -50,30 +76,32 @@ def rozwiazanie(g):
     return wynik
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(R\cdot C)$ | $O(R\cdot C)$ |
+| Podejście naiwne (dla każdej ściany osobny BFS) | $O((RC)^2)$ | – |
 
-$O(RC)$.
+**Dlaczego tak:** Dwa BFS (od startu i od celu) po O(RC) pól, potem jeden przegląd ścian. Pamięć: dwie tablice odwiedzonych.
 
-## Przykład
+Zmienna *n*: R·C – liczba pól.
 
-Wejście:
-```
-4 6
-..##..
-..##..
-...#..
-..##..
-```
-Wyjście:
-```
-1
-```
+Dla n = 100 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (dla każdej ściany osobny BFS) – ≈ 1,0·10⁸.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Cel już osiągalny (nie dotyczy zadania); ściany na obrzeżu.
 
 ## Pliki
 
-- [`zad6.py`](zad6.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad6.cpp`](zad6.cpp) — rozwiązanie w C++17
-- [`zad6.ipynb`](zad6.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad6.py`](zad6.py) – Python
+- [`zad6.cpp`](zad6.cpp) – C++17
+- [`zad6.ipynb`](zad6.ipynb) – notebook
+- [`zad6.pdf`](zad6.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

@@ -1,15 +1,45 @@
 # Zadanie 4: Tautologia
 *Etap III, 2025/26*
 
-## Treść
+## 1. Treść
 
 Wyrażenia logiczne ze zmiennymi `A`–`F`, operatorami `!`, `\&`, `\^{}` (xor), `|` i nawiasami. Priorytety malejąco: negacja, koniunkcja, xor, alternatywa; negacja prawostronna, reszta lewostronna. Dla $N\le10$ wyrażeń odpowiedzieć `TAK`, jeśli jest tautologią, inaczej `NIE`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+4
+(A|!A)
+A&B|!(A&B)
+A&B|!(A)&((B))
+((A^!A)&(B|!B))|(C&!C)
+```
+Wyjście:
+```
+TAK
+TAK
+NIE
+TAK
+```
+
+## 3. Intuicja
+
+Parser rekurencyjny odpowiadający gramatyce priorytetów; zmienne to pierwsze k liter.
+
+## 4. Algorytm
 
 Parser rekurencyjny odpowiadający gramatyce: $alt\to xor\,(|\,xor)^*$, $xor\to kon\,(\hat{}\,kon)^*$, $kon\to neg\,(\&\,neg)^*$, $neg\to !\,neg\mid(alt)\mid\text{zmienna}$. Zmienne to pierwsze $k$ liter alfabetu ($k$ = największa użyta litera). Sprawdzamy wszystkie $2^k\le64$ wartościowań.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Tautologia = prawda dla wszystkich wartościowań, a ich jest ≤64.
+
+## 6. Przykład krok po kroku
+
+(A|!A) jest prawdziwe dla A=0 i A=1 ⇒ TAK.
+
+## 7. Kod krok po kroku
 
 Parser rekurencyjny wyrażeń logicznych (priorytety: ! > & > ^ > |, negacja
 prawostronna, reszta lewostronna). Sprawdzamy wszystkie wartościowania
@@ -62,7 +92,6 @@ def parsuj(s):
     return alt()
 ```
 
-
 ### `licz`
 
 ```python
@@ -76,7 +105,6 @@ def licz(w, wart):
     return {"&": a and b, "|": a or b, "^": a != b}[t]
 ```
 
-
 ### `tautologia`
 
 ```python
@@ -87,33 +115,32 @@ def tautologia(wyr):
     return all(licz(drzewo, dict(zip(zmienne, w))) for w in product([False, True], repeat=k))
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(2^k\cdot|w|)$ | $O(|w|)$ |
+| Podejście naiwne (ten sam algorytm (nie ma lepszego: SAT jest NP-zupełny)) | $O(2^k\cdot|w|)$ | – |
 
-$O(2^k\cdot|w|)$ na wyrażenie.
+**Dlaczego tak:** Wszystkie 2^k≤64 wartościowań, każde obliczane w O(|w|). Pamięć: stos parsera.
 
-## Przykład
+Zmienna *n*: k – liczba zmiennych (≤6).
 
-Wejście:
-```
-4
-(A|!A)
-A&B|!(A&B)
-A&B|!(A)&((B))
-((A^!A)&(B|!B))|(C&!C)
-```
-Wyjście:
-```
-TAK
-TAK
-NIE
-TAK
-```
+Dla n = 6 (maksymalny rozmiar danych) rozwiązanie wykonuje 64 operacji, a podejście naiwne (ten sam algorytm (nie ma lepszego: SAT jest NP-zupełny)) – 64.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Negacja prawostronna (!!A); nawiasy zagnieżdżone; zmienne A–F.
 
 ## Pliki
 
-- [`zad4.py`](zad4.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad4.cpp`](zad4.cpp) — rozwiązanie w C++17
-- [`zad4.ipynb`](zad4.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad4.py`](zad4.py) – Python
+- [`zad4.cpp`](zad4.cpp) – C++17
+- [`zad4.ipynb`](zad4.ipynb) – notebook
+- [`zad4.pdf`](zad4.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

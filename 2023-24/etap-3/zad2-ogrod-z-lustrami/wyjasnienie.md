@@ -1,15 +1,44 @@
 # Zadanie 2: Ogród z lustrami
 *Etap III, 2023/24*
 
-## Treść
+## 1. Treść
 
 Ogród $N\times N$ ($N\le100$) z obustronnymi lustrami `/` i `\textbackslash` w środkach niektórych działek. Wejście od północy w lewym górnym rogu powinno widzieć wyjście od południa w prawym dolnym rogu. Ktoś przestawił jedno lustro (być może zmieniając kąt). Wskazać działkę, z której zabrać lustro, i działkę, na którą je położyć.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+5
+..../
+./...
+.....
+\../.
+.\..\
+```
+Wyjście:
+```
+0 4
+1 3
+```
+
+## 3. Intuicja
+
+Symulujemy promień; stan to (komórka, kierunek). Zabieramy lustro, patrzymy, gdzie je postawić, by naprawić tor.
+
+## 4. Algorytm
 
 Promień śledzimy symulacją; stan to (komórka, kierunek). Dla każdego lustra $m$ (kandydata do zabrania) bez $m$: promień od wejścia do przodu (tor $F$) i od wyjścia wstecz (zbiór stanów, z których dochodzi się do wyjścia, jako stany „do przodu po odwróceniu kierunków). Lustro stawiamy w pustej komórce toru $F$ w jednej z dwóch orientacji, jeśli promień po odbiciu trafia w stan z tego zbioru (przycinanie); kandydata potwierdzamy pełną symulacją. Gdyby przycięty przebieg nic nie znalazł, wykonujemy przebieg bez przycinania. Z wielu możliwych par wybieramy leksykograficznie najmniejszą.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Kandydat jest zatwierdzany pełną symulacją, więc wynik jest poprawny; przycinanie ogranicza liczbę kandydatów.
+
+## 6. Przykład krok po kroku
+
+W przykładzie z PDF: zabieramy lustro z (0,4), kładziemy w (1,3).
+
+## 7. Kod krok po kroku
 
 Ktoś przestawił jedno lustro (być może zmieniając jego kąt) i zerwał
 widoczność między wejściami. Dla każdego lustra (kandydata do zabrania)
@@ -19,7 +48,7 @@ skręcił w stan, z którego dochodzi się do wyjścia. Każdego kandydata
 weryfikujemy pełną symulacją. Wyjście: komórka (wiersz kolumna) skąd
 zabrać i dokąd położyć lustro.
 
-### `sledz` — Lista stanów (r,c,d) = promień wchodzi w komórkę (r,c) kierunkiem d;
+### `sledz` – Lista stanów (r,c,d) = promień wchodzi w komórkę (r,c) kierunkiem d;
 
 ```python
 def sledz(n, lustra, r, c, d):
@@ -36,7 +65,6 @@ def sledz(n, lustra, r, c, d):
     return stany, (r, c, d)
 ```
 
-
 ### `dziala`
 
 ```python
@@ -44,7 +72,6 @@ def dziala(n, lustra):
     _, (r, c, d) = sledz(n, lustra, 0, 0, 2)
     return (r, c, d) == (n, n - 1, 2)  # wychodzi dołem z (n-1, n-1)
 ```
-
 
 ### `rozwiazanie`
 
@@ -83,35 +110,36 @@ def rozwiazanie(n, lustra):
 
 1. stany "w przód", z których promień dochodzi do wyjścia
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-Dla jednego lustra $O(L)$ (długość toru) plus weryfikacje $O(L)$ dla kilku kandydatów.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(M\cdot L)$ | $O(N^2)$ |
+| Podejście naiwne (dla każdej pary (zabranie, położenie) pełna symulacja) | $O(M\cdot N^2\cdot L)$ | – |
 
-## Przykład
+**Dlaczego tak:** Dla każdego z M luster: jeden tor w przód i wstecz, potem O(L) kandydatów weryfikowanych symulacją. Pamięć: tablica stanów (komórka, kierunek).
 
-Wejście:
-```
-5
-..../
-./...
-.....
-\../.
-.\..\
-```
-Wyjście:
-```
-0 4
-1 3
-```
+Zmienna *n*: N – bok ogrodu.
 
-## Uwagi
+Dla n = 100 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (dla każdej pary (zabranie, położenie) pełna symulacja) – ≈ 1,0·10⁶.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Przestawienie może zmieniać orientację lustra; zwracamy leksykograficznie najmniejszą parę.
+
+## 10. Uwagi
 
 Jako wynik wypisywana jest leksykograficznie najmniejsza para (od, do) spośród poprawnych.
 
 ## Pliki
 
-- [`zad2.py`](zad2.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad2.cpp`](zad2.cpp) — rozwiązanie w C++17
-- [`zad2.ipynb`](zad2.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad2.py`](zad2.py) – Python
+- [`zad2.cpp`](zad2.cpp) – C++17
+- [`zad2.ipynb`](zad2.ipynb) – notebook
+- [`zad2.pdf`](zad2.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

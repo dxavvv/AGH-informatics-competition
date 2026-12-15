@@ -1,15 +1,39 @@
 # Zadanie 4: Skoki po czynnikach pierwszych
 *Etap III, 2017/18*
 
-## Treść
+## 1. Treść
 
 Dana jest tablica $T$ ($N\le 10^6$, $1<T_i\le 10^5$). Z pozycji $i$ można skoczyć na $i+k$, gdzie $k$ jest czynnikiem pierwszym $T_i$ mniejszym od $T_i$. Znaleźć minimalną liczbę skoków z $0$ do $N-1$ lub $-1$. Przykład: $(10,8,25,6,12,21,6,4,5)\to 2$.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+9
+10 8 25 6 12 21 6 4 5
+```
+Wyjście:
+```
+2
+```
+
+## 3. Intuicja
+
+BFS po skokach o czynniki pierwsze mniejsze od T[i].
+
+## 4. Algorytm
 
 Wyznaczamy sito najmniejszych dzielników pierwszych do $\max T$ i wykonujemy BFS po pozycjach; z każdej pozycji rozważamy co najwyżej 6 różnych czynników pierwszych.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+BFS daje najmniejszą liczbę skoków.
+
+## 6. Przykład krok po kroku
+
+(10,8,25,6,12,21,6,4,5): 0→5 (skok 5), 5→8 (skok 3) ⇒ 2.
+
+## 7. Kod krok po kroku
 
 Z pozycji i można skoczyć o k do przodu, gdzie k to czynnik pierwszy T[i]
 mniejszy od T[i]. Najmniej skoków z 0 do N-1: BFS; czynniki z sita SPF.
@@ -44,31 +68,36 @@ def rozwiazanie(t):
     return dist[n - 1]
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(6N+\max T\log\log\max T)$ | $O(N+\max T)$ |
+| Podejście naiwne (DFS po wszystkich skokach) | $O(2^N)$ | – |
 
-$O(N\cdot 6+\max T\log\log\max T)$.
+**Dlaczego tak:** BFS: każdy wierzchołek rozpatrywany raz, ≤6 różnych czynników pierwszych; sito SPF.
 
-## Przykład
+Zmienna *n*: N≤10^6.
 
-Wejście:
-```
-9
-10 8 25 6 12 21 6 4 5
-```
-Wyjście:
-```
-2
-```
+Dla n = 10⁶ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁶ operacji, a podejście naiwne (DFS po wszystkich skokach) – ≈ 9,9·10³⁰¹⁰²⁹.
 
-## Uwagi
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Czynnik równy T[i] zabroniony.
+
+## 10. Uwagi
 
 Wejście: N, potem tablica T.
 
 ## Pliki
 
-- [`zad4.py`](zad4.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad4.cpp`](zad4.cpp) — rozwiązanie w C++17
-- [`zad4.ipynb`](zad4.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad4.py`](zad4.py) – Python
+- [`zad4.cpp`](zad4.cpp) – C++17
+- [`zad4.ipynb`](zad4.ipynb) – notebook
+- [`zad4.pdf`](zad4.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

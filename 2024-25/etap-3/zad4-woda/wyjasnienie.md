@@ -1,17 +1,41 @@
 # Zadanie 4: Woda
 *Etap III, 2024/25*
 
-## Treść
+## 1. Treść
 
 Pojemniki o pojemnościach $C_1>\dots>C_N$ ($3\le N\le6$, $C_i\le100$); pierwszy jest pełny, reszta pusta. Przelewamy wodę z jednego pojemnika do drugiego, aż źródło będzie puste lub cel pełny. Chcemy, by w pewnym pojemniku było dokładnie 1 litr, minimalizując łączną liczbę przelanych litrów, w co najwyżej 8 przelaniach. Brak: `BRAK`.
 
 **Przykład:** `20 12 7 2` $\Rightarrow$ `15`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+4
+20 12 7 2
+```
+Wyjście:
+```
+15
+```
+
+## 3. Intuicja
+
+Stan to wektor zawartości pojemników (suma stała); koszt to łącznie przelane litry.
+
+## 4. Algorytm
 
 Stan to wektor zawartości pojemników (suma stała $=C_1$). Wykonujemy 8 rund; w każdej dla każdego dotąd osiągniętego stanu próbujemy wszystkich przelań $i\to j$ ilością $\min(s_i,C_j-s_j)$ i zapamiętujemy najmniejszy koszt (litry) dojścia do stanu przy $\le m$ przelaniach. Na końcu minimum kosztów po stanach zawierających wartość 1.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Dla każdego stanu trzymamy minimalny koszt przy ≤m przelaniach; na końcu minimum po stanach z wartością 1.
+
+## 6. Przykład krok po kroku
+
+Pojemniki 20,12,7,2: minimalnie 15 litrów w 8 przelaniach (stany z PDF).
+
+## 7. Kod krok po kroku
 
 Pojemniki C1 > C2 > ... ; pierwszy pełny. Przelewanie z i do j: ilość
 min(zawartość i, wolne miejsce w j). Chcemy dokładnie 1 litr w jakimś
@@ -50,27 +74,32 @@ def rozwiazanie(c):
     return min(koszty) if koszty else None
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(8\cdot|\text{stany}|\cdot N^2)$ | $O(|\text{stany}|\cdot N)$ |
+| Podejście naiwne (DFS po wszystkich ciągach 8 przelań bez zapamiętywania stanów) | $O((N^2)^8)$ | – |
 
-$O(8\cdot|\text{stany}|\cdot N^2)$; liczba stanów w praktyce rzędu $10^5$.
+**Dlaczego tak:** 8 rund, w każdej każdy osiągnięty stan próbuje N² przelań. Pamięć: słownik stanów z kosztem.
 
-## Przykład
+Zmienna *n*: liczba stanów (≈10⁵).
 
-Wejście:
-```
-4
-20 12 7 2
-```
-Wyjście:
-```
-15
-```
+Dla n = 16 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 6,6·10⁴ operacji, a podejście naiwne (DFS po wszystkich ciągach 8 przelań bez zapamiętywania stanów) – ≈ 7,9·10²⁸ (liczone dla n = 96 w wykładniku).
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+BRAK, gdy 1 litra nie da się uzyskać w ≤8 przelaniach.
 
 ## Pliki
 
-- [`zad4.py`](zad4.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad4.cpp`](zad4.cpp) — rozwiązanie w C++17
-- [`zad4.ipynb`](zad4.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad4.py`](zad4.py) – Python
+- [`zad4.cpp`](zad4.cpp) – C++17
+- [`zad4.ipynb`](zad4.ipynb) – notebook
+- [`zad4.pdf`](zad4.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

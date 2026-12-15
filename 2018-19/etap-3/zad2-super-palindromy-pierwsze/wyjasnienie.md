@@ -1,15 +1,38 @@
 # Zadanie 2: Super palindromy pierwsze
 *Etap III, 2018/19*
 
-## Treść
+## 1. Treść
 
 Liczba jest super palindromem pierwszym, jeśli jest palindromem pierwszym i po odrzuceniu skrajnych cyfr (wielokrotnie) zawsze pozostaje palindrom pierwszy. Policzyć takie liczby mniejsze od $n<10^{10}$. Przykład: $200\to 7$.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+200
+```
+Wyjście:
+```
+7
+```
+
+## 3. Intuicja
+
+Budujemy od środka: super palindrom to palindrom pierwszy, którego rdzeń jest super palindromem.
+
+## 4. Algorytm
 
 Konstruujemy je od środka: rdzenie $2,3,5,7$ (długość 1) i $11$ (długość 2), potem dokładamy cyfrę $d\in\{1..9\}$ po obu stronach: $y=d\cdot 10^{L+1}+10x+d$, zostawiając tylko liczby pierwsze (test Millera–Rabina). Liczb jest bardzo mało, więc drzewo poszukiwań jest małe.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Każdy super palindrom powstaje z rdzenia 2,3,5,7 lub 11 przez dokładanie cyfry d po obu stronach i test pierwszości.
+
+## 6. Przykład krok po kroku
+
+n=200: 2,3,5,7,11,131,151 ⇒ 7.
+
+## 7. Kod krok po kroku
 
 Liczba jest super palindromem pierwszym, gdy po odrzucaniu par skrajnych cyfr
 zawsze pozostaje palindromem pierwszym. Budujemy je od środka: rdzenie 2,3,5,7
@@ -42,7 +65,6 @@ def pierwsza(n):
     return True
 ```
 
-
 ### `rozwiazanie`
 
 ```python
@@ -62,26 +84,32 @@ def rozwiazanie(gran):
     return len(wszystkie)
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(\text{węzły}\cdot\log^2 y)$ | $O(\text{węzły})$ |
+| Podejście naiwne (sprawdzanie każdej liczby <n) | $O(n\sqrt n)$ | – |
 
-Liczba odwiedzonych węzłów jest niewielka; każdy kosztuje $O(\log^2 y)$.
+**Dlaczego tak:** Drzewo poszukiwań zaczyna od 5 rdzeni; dokładanie cyfr zachowuje tylko palindromy pierwsze, których jest bardzo mało. Miller–Rabin O(log²y).
 
-## Przykład
+Zmienna *n*: liczba odwiedzonych palindromów (mała).
 
-Wejście:
-```
-200
-```
-Wyjście:
-```
-7
-```
+Dla n = 10⁴ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (sprawdzanie każdej liczby <n) – ≈ 1,0·10⁸.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Rdzenie długości 1 i 2.
 
 ## Pliki
 
-- [`zad2.py`](zad2.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad2.cpp`](zad2.cpp) — rozwiązanie w C++17
-- [`zad2.ipynb`](zad2.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad2.py`](zad2.py) – Python
+- [`zad2.cpp`](zad2.cpp) – C++17
+- [`zad2.ipynb`](zad2.ipynb) – notebook
+- [`zad2.pdf`](zad2.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

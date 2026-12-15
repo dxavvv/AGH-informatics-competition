@@ -1,7 +1,7 @@
 # Zadanie 1: Fraction
 *Etap I, 2026/27*
 
-## Treść
+## 1. Treść
 
 Dany jest ułamek $\frac{L}{M}$ ($1\le L<M\le 100$). Należy znaleźć najmniejszy
 ułamek $\frac{A}{B}>\frac{L}{M}$, którego rozwinięcie dziesiętne ma dokładnie
@@ -11,7 +11,23 @@ Wynik ma być w postaci nieskracalnej.
 **Przykład:** dla `1 4` i `1 1` wynikiem jest `23 90`
 ($0,2(5)$).
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+1 4
+1 1
+```
+Wyjście:
+```
+23 90
+```
+
+## 3. Intuicja
+
+Ułamek o preokresie P i okresie Q zawsze da się zapisać jako N/D, gdzie D=10^P(10^Q−1). Zamiast przeglądać wszystkie ułamki, przeglądamy tylko liczniki N przy ustalonym D.
+
+## 4. Algorytm
 
 - Każdy ułamek o preokresie $P$ i okresie $Q$ ma postać
   $\frac{N}{D}$, gdzie $D=10^P(10^Q-1)$ (dla $Q=0$: $D=10^P$).
@@ -25,7 +41,15 @@ Wynik ma być w postaci nieskracalnej.
 - Wynik: $N/\gcd(N,D)$ oraz $D/\gcd(N,D)$.
 Ponieważ przeglądamy kolejne $N$ rosnąco, pierwszy poprawny to najmniejszy ułamek.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Ułamki N/D rosną razem z N, więc zaczynając od najmniejszego N, dla którego N/D > L/M, i zwiększając N o 1, napotykamy kandydatów w porządku rosnącym. Pierwszy, którego rozwinięcie ma dokładnie (P,Q), jest najmniejszym szukanym.
+
+## 6. Przykład krok po kroku
+
+Dla L/M=1/4 i P=Q=1: D=10·9=90, N=⌊90/4⌋+1=23. Ułamek 23/90=0,2(5) ma preokres 1 i okres 1, więc wynik to „23 90”.
+
+## 7. Kod krok po kroku
 
 Szukamy najmniejszego ułamka A/B > L/M, którego rozwinięcie dziesiętne ma
 dokładnie P cyfr przed okresem i okres o długości dokładnie Q.
@@ -66,28 +90,32 @@ def rozwiazanie(L, M, P, Q):
 6. B = 1 oznaczałoby ułamek skończony (okres 0).
 7. Okres dokładnie Q <=> B nie dzieli 10^d - 1 dla właściwych d | Q.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-Pętla wykonuje się niewielką stałą liczbę razy (spora część $N$ jest poprawna);
-każdy krok to $O(\log D + d(Q)\cdot\log)$ operacji na dużych liczbach.
-Mianownik sięga ok.\ $10^{20}$, więc w C++ używamy `__int128`.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(K\cdot\log D)$ | $O(1)$ |
+| Podejście naiwne (przeglądanie wszystkich ułamków A/B po kolei i liczenie ich okresu) | $O(D)$ | – |
 
-## Przykład
+**Dlaczego tak:** Pętla wykonuje się K razy (K – mała stała: większość N jest poprawna). Każdy krok to NWD i kilka dzieleń na liczbach rzędu D, czyli O(log D). Pamięć: kilka zmiennych całkowitych.
 
-Wejście:
-```
-1 4
-1 1
-```
-Wyjście:
-```
-23 90
-```
+Zmienna *n*: D – mianownik ułamka o danym (P,Q), D=10^P(10^Q−1).
+
+Dla n = 10²⁰ (maksymalny rozmiar danych) rozwiązanie wykonuje 66 operacji, a podejście naiwne (przeglądanie wszystkich ułamków A/B po kolei i liczenie ich okresu) – ≈ 1,0·10²⁰.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Q=0 (rozwinięcie skończone: D=10^P); P=0 (czysto okresowe); wynik trzeba skrócić NWD; okres ma być *dokładnie* Q, a nie jego dzielnik.
 
 ## Pliki
 
-- [`zad1.py`](zad1.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad1.cpp`](zad1.cpp) — rozwiązanie w C++17
-- [`zad1.ipynb`](zad1.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad1.py`](zad1.py) – Python
+- [`zad1.cpp`](zad1.cpp) – C++17
+- [`zad1.ipynb`](zad1.ipynb) – notebook
+- [`zad1.pdf`](zad1.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

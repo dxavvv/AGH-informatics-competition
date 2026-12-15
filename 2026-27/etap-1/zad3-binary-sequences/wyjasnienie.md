@@ -1,7 +1,7 @@
 # Zadanie 3: Binary sequences
 *Etap I, 2026/27*
 
-## Treść
+## 1. Treść
 
 Dla $N$ liczb ($3\le N\le50$, wartości $1$–$255$) tworzymy ich zapisy binarne.
 Zapisy umieszczamy w tablicy z dowolnymi przesunięciami, pod warunkiem że na
@@ -10,7 +10,23 @@ długość tablicy; jeśli przekracza 64, wypisać `BRAK`.
 
 **Przykład:** dla `17 9 4` wynikiem jest `6`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+3
+17 9 4
+```
+Wyjście:
+```
+6
+```
+
+## 3. Intuicja
+
+Każdy zapis binarny to maska jedynek. Ułożenie ma sens, gdy po przesunięciu maski nie nakładają się na siebie. Szukamy najkrótszej tablicy, dla której da się wszystkie umieścić.
+
+## 4. Algorytm
 
 - Każdy zapis to maska bitowa jedynek oraz długość $d$ (zera końcowe też
   zajmują miejsce w tablicy).
@@ -27,7 +43,15 @@ długość tablicy; jeśli przekracza 64, wypisać `BRAK`.
 - Pierwsza długość, dla której się udało, jest odpowiedzią. Brak
   sukcesu do $64$ $\Rightarrow$ `BRAK`.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Długość tablicy ≥ sumy jedynek oraz ≥ najdłuższego zapisu, więc zaczynamy od tego dolnego ograniczenia i zwiększamy; pierwsza długość, dla której nawroty znajdą układ, jest minimalna.
+
+## 6. Przykład krok po kroku
+
+Zapisy 101 i 11: razem 4 jedynki, najdłuższy ma 3 bity, więc L≥4. Dla L=4 każde ułożenie koliduje (101 zajmuje bity {0,2} lub {1,3}, a 11 nie mieści się w wolnych). Dla L=5: 101 na {0,2}, 11 na {3,4} – działa, wynik 5.
+
+## 7. Kod krok po kroku
 
 Układamy zapisy binarne liczb (z przesunięciami) tak, by żadna pozycja nie
 zawierała więcej niż jednej jedynki. Szukamy minimalnej długości tablicy;
@@ -78,28 +102,32 @@ def rozwiazanie(liczby):
 1. Najpierw ciągi z największą liczbą jedynek (najbardziej ograniczające).
 2. Identyczne liczby układamy w rosnących przesunięciach (bez symetrii).
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-W najgorszym przypadku wykładnicza (problem pakowania), ale przy limicie
-64 komórek i ograniczeniu na sumę jedynek przeszukiwanie jest w praktyce
-bardzo szybkie dzięki odcinaniu gałęzi i zapamiętywaniu porażek.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(N\cdot 64\cdot c^N)\ \text{(przycinanie)}$ | $O(N+64)$ |
+| Podejście naiwne (wszystkie przesunięcia każdego ciągu niezależnie: 64^N układów) | $O(64^N)$ | – |
 
-## Przykład
+**Dlaczego tak:** Przeszukiwanie z nawrotami: każdy ciąg ma ≤64 przesunięć, ale kolizje obcinają drzewo; najgorszy przypadek jest wykładniczy. Pamięć: głębokość rekurencji N oraz maska 64-bitowa zajętości.
 
-Wejście:
-```
-3
-17 9 4
-```
-Wyjście:
-```
-6
-```
+Zmienna *n*: N – liczba liczb (ciągów bitów).
+
+Dla n = 50 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,1·10¹⁵ operacji, a podejście naiwne (wszystkie przesunięcia każdego ciągu niezależnie: 64^N układów) – ≈ 2,0·10⁹⁰ (liczone dla n = 300 w wykładniku).
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Suma jedynek >64 ⇒ BRAK od razu; zera końcowe też zajmują miejsce w tablicy; identyczne ciągi można układać w stałej kolejności (przycinanie symetrii).
 
 ## Pliki
 
-- [`zad3.py`](zad3.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad3.cpp`](zad3.cpp) — rozwiązanie w C++17
-- [`zad3.ipynb`](zad3.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad3.py`](zad3.py) – Python
+- [`zad3.cpp`](zad3.cpp) – C++17
+- [`zad3.ipynb`](zad3.ipynb) – notebook
+- [`zad3.pdf`](zad3.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

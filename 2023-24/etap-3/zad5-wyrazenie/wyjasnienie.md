@@ -1,17 +1,40 @@
 # Zadanie 5: Wyrażenie
 *Etap III, 2023/24*
 
-## Treść
+## 1. Treść
 
 Wyrażenie z liter $A..Z$ (samogłoski `AEIOUY`), operatorów $+$, $*$ ($*$ ma wyższy priorytet, oba lewostronne) i nawiasów. Wynik $a+b$: dla dwóch samogłosek mniejsza, dla dwóch spółgłosek większa, dla mieszanych – samogłoska. Wynik $a*b$: dla dwóch samogłosek większa, dla dwóch spółgłosek mniejsza, dla mieszanych – spółgłoska. Obliczyć wartość lub wypisać `ERROR` dla niepoprawnego wyrażenia.
 
 **Przykłady:** `B+C+E=E`, `I*J*K=J`, `A+B*` $\Rightarrow$ `ERROR`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+B+C+E
+```
+Wyjście:
+```
+E
+```
+
+## 3. Intuicja
+
+Parser rekurencyjny: wyr→skl(+skl)*, skl→czyn(*czyn)*, czyn→litera|(wyr).
+
+## 4. Algorytm
 
 Parser rekurencyjny: $wyr\to skl(+skl)^*$, $skl\to czyn(*czyn)^*$, $czyn\to\text{litera}\mid(wyr)$. Błędem jest brak operandu, niedomknięty nawias, niedozwolony znak lub nieprzetworzony ogon napisu. Obliczamy wartości na bieżąco według tabeli.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Wartości liczymy wg tabeli samogłoska/spółgłoska na bieżąco, a błąd składni to każdy niedomknięty nawias lub brak operandu.
+
+## 6. Przykład krok po kroku
+
+B+C+E: B+C=max(B,C)=C (spółgłoski), C+E=samogłoska E ⇒ E.
+
+## 7. Kod krok po kroku
 
 Wyrażenie z liter A-Z, operatorów +, * (* ma wyższy priorytet, oba
 lewostronne) i nawiasów. Wartość operatorów zależy od tego, czy argumenty
@@ -30,7 +53,6 @@ def plus(a, b):
     return max(a, b)
 ```
 
-
 ### `razy`
 
 ```python
@@ -43,7 +65,6 @@ def razy(a, b):
         return a
     return min(a, b)
 ```
-
 
 ### `oblicz`
 
@@ -90,26 +111,32 @@ def oblicz(s):
     return w
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(|w|)$ | $O(|w|)$ |
+| Podejście naiwne (ten sam parser rekurencyjny jest optymalny) | $O(|w|)$ | – |
 
-$O(|w|)$.
+**Dlaczego tak:** Jedno przejście parsera; pamięć na stos rekurencji (głębokość nawiasów).
 
-## Przykład
+Zmienna *n*: |w| – długość wyrażenia.
 
-Wejście:
-```
-B+C+E
-```
-Wyjście:
-```
-E
-```
+Dla n = 1000 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10³ operacji, a podejście naiwne (ten sam parser rekurencyjny jest optymalny) – ≈ 1,0·10³.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+ERROR dla A+B*, ((C*D), +A*G itp.; priorytet * nad +.
 
 ## Pliki
 
-- [`zad5.py`](zad5.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad5.cpp`](zad5.cpp) — rozwiązanie w C++17
-- [`zad5.ipynb`](zad5.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad5.py`](zad5.py) – Python
+- [`zad5.cpp`](zad5.cpp) – C++17
+- [`zad5.ipynb`](zad5.ipynb) – notebook
+- [`zad5.pdf`](zad5.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

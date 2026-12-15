@@ -1,15 +1,38 @@
 # Zadanie 5: Podział na liczby pierwsze
 *Etap III, 2017/18*
 
-## Treść
+## 1. Treść
 
 Dany jest napis binarny zaczynający się od 1 (długość $<255$). Policzyć sposoby jego podziału na kawałki będące zapisami binarnymi liczb pierwszych (długość kawałka $\le 32$, bez zer wiodących), tworzących ciąg ściśle rosnący. Przykład: `11111101`$\to 2$.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+11111101
+```
+Wyjście:
+```
+2
+```
+
+## 3. Intuicja
+
+Kawałki to zapisy binarne liczb pierwszych ≤32 bity, ciąg ściśle rosnący.
+
+## 4. Algorytm
 
 Dla każdej pozycji znajdujemy kawałki (długość, wartość) będące liczbami pierwszymi. Programowanie dynamiczne po (koniec kawałka, wartość ostatniego kawałka): dołączamy kolejny kawałek o większej wartości. Wynik to suma stanów kończących się na końcu napisu.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+DP po (koniec, wartość ostatniego kawałka) zlicza podziały.
+
+## 6. Przykład krok po kroku
+
+11111101 ⇒ 11|111101 (3,61) i 111|11101 (7,29) ⇒ 2.
+
+## 7. Kod krok po kroku
 
 Tnie się napis binarny na kawałki będące zapisami liczb pierwszych (bez zer
 wiodących, długość <= 32) tworzące ciąg ściśle rosnący. dp[i][L] = liczba
@@ -41,7 +64,6 @@ def pierwsza(n):
             return False
     return True
 ```
-
 
 ### `rozwiazanie`
 
@@ -75,25 +97,32 @@ def rozwiazanie(s):
 1. kawalki[i] = lista (dlugosc, wartosc) dla pierwszych kawalkow od pozycji i
 2. dp[(i, l)] -> liczba sposobow, gdzie ostatni kawalek to s[i:i+l]
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-Stanów $O(32n)$, przejść $O(32)$ na stan: $O(32^2 n)$ plus testy pierwszości.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(32^2\cdot n)$ | $O(32\cdot n)$ |
+| Podejście naiwne (wszystkie podziały) | $O(2^n)$ | – |
 
-## Przykład
+**Dlaczego tak:** O(32n) stanów × O(32) przejść; testy pierwszości (Miller–Rabin dla 32 bitów).
 
-Wejście:
-```
-11111101
-```
-Wyjście:
-```
-2
-```
+Zmienna *n*: n<255.
+
+Dla n = 254 (maksymalny rozmiar danych) rozwiązanie wykonuje 254 operacji, a podejście naiwne (wszystkie podziały) – ≈ 2,9·10⁷⁶.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Zera wiodące zabronione.
 
 ## Pliki
 
-- [`zad5.py`](zad5.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad5.cpp`](zad5.cpp) — rozwiązanie w C++17
-- [`zad5.ipynb`](zad5.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad5.py`](zad5.py) – Python
+- [`zad5.cpp`](zad5.cpp) – C++17
+- [`zad5.ipynb`](zad5.ipynb) – notebook
+- [`zad5.pdf`](zad5.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

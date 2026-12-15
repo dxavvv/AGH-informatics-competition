@@ -1,15 +1,42 @@
 # Zadanie 4: Labirynt
 *Etap I, 2022/23*
 
-## Treść
+## 1. Treść
 
 W labiryncie $N\times N$ ($3\le N\le20$) idziemy z $(0,0)$ do $(N-1,N-1)$, tylko w górę, w prawo i w dół, bez powrotu do odwiedzonych komnat. Maksymalizujemy liczbę odwiedzonych komnat (bez startowej). Gdy brak drogi: `BRAK`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+4
+....
+..#.
+..#.
+....
+```
+Wyjście:
+```
+12
+```
+
+## 3. Intuicja
+
+Bez ruchu w lewo i bez powrotów w każdej kolumnie przechodzimy jeden ciągły odcinek pionowy, potem krok w prawo.
+
+## 4. Algorytm
 
 Brak ruchu w lewo i zakaz powrotów oznaczają, że w każdej kolumnie przechodzimy jeden ciągły odcinek pionowy (w górę albo w dół), a potem robimy krok w prawo. DP po kolumnach: $f[r]$ – maksymalna liczba ruchów, by wejść do kolumny $c$ w wierszu $r$. Z $r$ przechodzimy do $r_2$ po wolnych polach (koszt $|r-r_2|$) i wchodzimy w prawo (+1). W ostatniej kolumnie kończymy w wierszu $N-1$.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Wystarczy f[r] = maksimum ruchów do wejścia w kolumnę c w wierszu r; odcinek pionowy po wolnych polach jest jednoznaczny.
+
+## 6. Przykład krok po kroku
+
+Labirynt 4×4 z przeszkodami w środku: optymalna trasa DDDPGGGPPDDD odwiedza 12 komnat.
+
+## 7. Kod krok po kroku
 
 Z (0,0) do (n-1,n-1), ruchy tylko Góra/Prawo/Dół, bez powrotu na odwiedzone
 komnaty. Maksymalizujemy liczbę odwiedzonych komnat (bez startowej).
@@ -47,29 +74,32 @@ def rozwiazanie(plan):
 1. f[r] = maks. liczba ruchów, by wejść do kolumny c w wierszu r
 2. pionowy przejazd z r do r2 po wolnych polach
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-$O(N^3)$.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(N^3)$ | $O(N)$ |
+| Podejście naiwne (DFS po wszystkich ścieżkach) | $O(3^{N^2})$ | – |
 
-## Przykład
+**Dlaczego tak:** N kolumn × N wierszy × N wierszy docelowych w kolumnie. Pamięć: tablica f długości N.
 
-Wejście:
-```
-4
-....
-..#.
-..#.
-....
-```
-Wyjście:
-```
-12
-```
+Zmienna *n*: N – bok labiryntu.
+
+Dla n = 20 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 8,0·10³ operacji, a podejście naiwne (DFS po wszystkich ścieżkach) – ≈ 2,6·10¹²⁰ (liczone dla n = 400 w wykładniku).
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Brak drogi ⇒ BRAK; startowej nie liczymy.
 
 ## Pliki
 
-- [`zad4.py`](zad4.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad4.cpp`](zad4.cpp) — rozwiązanie w C++17
-- [`zad4.ipynb`](zad4.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad4.py`](zad4.py) – Python
+- [`zad4.cpp`](zad4.cpp) – C++17
+- [`zad4.ipynb`](zad4.ipynb) – notebook
+- [`zad4.pdf`](zad4.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

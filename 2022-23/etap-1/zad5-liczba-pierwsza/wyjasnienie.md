@@ -1,19 +1,42 @@
 # Zadanie 5: Liczba pierwsza
 *Etap I, 2022/23*
 
-## Treść
+## 1. Treść
 
 Znaleźć najmniejszą liczbę pierwszą o sumie cyfr $N$ ($2\le N\le100$) i cyfrach w porządku niemalejącym. Gdy nie istnieje: `BRAK`.
 
 **Przykład:** $N=13\Rightarrow$ `67`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+13
+```
+Wyjście:
+```
+67
+```
+
+## 3. Intuicja
+
+Cyfry w porządku niemalejącym ⇒ liczba jest wyznaczona przez multizbiór cyfr. Szukamy najmniejszej pierwszej.
+
+## 4. Algorytm
 
 - Jeśli $3\mid N$ i $N\ne3$, liczba jest podzielna przez 3, a więc złożona – `BRAK`.
 - W przeciwnym razie sprawdzamy kolejne długości (od $\lceil N/9\rceil$), a w obrębie długości niemalejące ciągi cyfr o sumie $N$ w kolejności leksykograficznej (czyli rosnąco liczbowo). Pierwsza znaleziona liczba pierwsza jest odpowiedzią.
 - Test pierwszości: deterministyczny Miller–Rabin. Wersja C++ przeszukuje do 18 cyfr (64 bity); wystarcza dla $N\le100$ (min.\ długość to 12).
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Dla ustalonej długości kolejność leksykograficzna niemalejących ciągów to kolejność rosnąca; mniejsza długość oznacza mniejszą liczbę.
+
+## 6. Przykład krok po kroku
+
+N=13: 67 (6+7=13, cyfry rosnące, liczba pierwsza).
+
+## 7. Kod krok po kroku
 
 Najmniejsza liczba pierwsza o sumie cyfr N i cyfrach niemalejących.
 Dla N podzielnego przez 3 (N != 3) liczba byłaby podzielna przez 3 -> BRAK.
@@ -46,8 +69,7 @@ def pierwsza(n):
     return True
 ```
 
-
-### `generuj` — Niemalejące ciągi cyfr o długości dl i sumie suma, rosnąco.
+### `generuj` – Niemalejące ciągi cyfr o długości dl i sumie suma, rosnąco.
 
 ```python
 def generuj(dl, suma, min_c):
@@ -65,7 +87,6 @@ def generuj(dl, suma, min_c):
             yield str(c) + reszta
 ```
 
-
 ### `rozwiazanie`
 
 ```python
@@ -79,30 +100,36 @@ def rozwiazanie(n):
     return None
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(\text{liczba kandydatów}\cdot\log^2 n)$ | $O(1)$ |
+| Podejście naiwne (sprawdzanie kolejnych liczb pierwszych i ich sumy cyfr) | $O(10^{12})$ | – |
 
-Liczba kandydatów dla danej długości jest niewielka (ciągi niemalejące), a pierwszą znajdujemy szybko (gęstość liczb pierwszych $\approx1/\ln x$).
+**Dlaczego tak:** Liczba niemalejących ciągów cyfr o sumie N jest niewielka, a pierwsza liczba pierwsza trafia się szybko (gęstość 1/ln). Pamięć stała.
 
-## Przykład
+Zmienna *n*: liczba przeglądanych kandydatów (mała).
 
-Wejście:
-```
-13
-```
-Wyjście:
-```
-67
-```
+Dla n = 10⁴ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (sprawdzanie kolejnych liczb pierwszych i ich sumy cyfr) – ≈ 1,0·10⁴.
 
-## Uwagi
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+N podzielne przez 3 i N≠3 ⇒ liczba złożona ⇒ BRAK.
+
+## 10. Uwagi
 
 Wersja C++ przeszukuje liczby do 18 cyfr.
 
 ## Pliki
 
-- [`zad5.py`](zad5.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad5.cpp`](zad5.cpp) — rozwiązanie w C++17
-- [`zad5.ipynb`](zad5.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad5.py`](zad5.py) – Python
+- [`zad5.cpp`](zad5.cpp) – C++17
+- [`zad5.ipynb`](zad5.ipynb) – notebook
+- [`zad5.pdf`](zad5.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

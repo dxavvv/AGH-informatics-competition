@@ -1,17 +1,46 @@
 # Zadanie 2: Palindrom
 *Etap I, 2025/26*
 
-## Treść
+## 1. Treść
 
 W tablicy $N\times N$ ($5\le N\le100$) liter $A..Z$ ukryto palindrom o długości $K\ge5$ (nie będący fragmentem innego) oraz jego kopię. Występuje on w tablicy dokładnie dwa razy, w dowolnych kierunkach (poziomo, pionowo, ukośnie). Należy go wypisać.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+6
+ABCDEF
+CAFCXM
+FHCKEZ
+JLBFGL
+BACFCA
+ZKDHCA
+```
+Wyjście:
+```
+ACFCA
+```
+
+## 3. Intuicja
+
+Palindrom czytany wstecz jest taki sam, więc wystarczą 4 kierunki (poziomo, pionowo, 2 przekątne). Dla każdego środka rozszerzamy palindrom, dopóki końce się zgadzają.
+
+## 4. Algorytm
 
 - Ponieważ palindrom czytany wstecz jest taki sam, wystarczą 4 kierunki: poziomo, pionowo i dwie przekątne.
 - Dla każdego kierunku i każdego środka (nieparzystego i parzystego) rozszerzamy palindrom symetrycznie, dopóki znaki końców się zgadzają. Każdy palindrom o długości $\ge5$ zapisujemy w słowniku (liczymy wystąpienia).
 - Kandydaci to napisy z dokładnie dwoma wystąpieniami; wybieramy najdłuższy (krótsze fragmenty ukrytego palindromu też występują dwa razy, ale są od niego krótsze).
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Szukany palindrom występuje dokładnie dwa razy i jest najdłuższy z takich; jego krótsze fragmenty też występują dwa razy, ale są krótsze, więc wybór najdłuższego kandydata z dwoma wystąpieniami jest poprawny.
+
+## 6. Przykład krok po kroku
+
+W przykładzie palindrom ACFCA leży na głównej przekątnej, a jego kopia w przedostatnim wierszu; oba trafiają do słownika z licznikiem 2.
+
+## 7. Kod krok po kroku
 
 Szukamy najdłuższego palindromu (długość >= 5), który występuje w tablicy
 dokładnie dwa razy (poziomo, pionowo lub ukośnie).
@@ -53,31 +82,32 @@ def rozwiazanie(t):
 1. Dwa typy środków: nieparzysty (len=1) i parzysty (len=2).
 2. Rozszerzamy segment [koniec1 .. koniec2] symetrycznie.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-Czas $O(4N^2\cdot L)$, gdzie $L$ to długość rozszerzeń (w losowej tablicy mała); pamięć proporcjonalna do liczby palindromów.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(4N^2\cdot L)$ | $O(N^2)$ |
+| Podejście naiwne (dla każdej pary pól i każdego kierunku porównywanie napisów) | $O(N^4)$ | – |
 
-## Przykład
+**Dlaczego tak:** 4 kierunki × N² środków × rozszerzanie o długość L palindromu (mała w losowej tablicy). Pamięć: słownik z palindromami ≥5 znaków.
 
-Wejście:
-```
-6
-ABCDEF
-CAFCXM
-FHCKEZ
-JLBFGL
-BACFCA
-ZKDHCA
-```
-Wyjście:
-```
-ACFCA
-```
+Zmienna *n*: N – bok tablicy.
+
+Dla n = 100 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (dla każdej pary pól i każdego kierunku porównywanie napisów) – ≈ 1,0·10⁴.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Palindromy parzystej i nieparzystej długości; palindrom ≥5 znaków; fragmenty krótsze wchodzą do słownika, ale przegrywają długością.
 
 ## Pliki
 
-- [`zad2.py`](zad2.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad2.cpp`](zad2.cpp) — rozwiązanie w C++17
-- [`zad2.ipynb`](zad2.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad2.py`](zad2.py) – Python
+- [`zad2.cpp`](zad2.cpp) – C++17
+- [`zad2.ipynb`](zad2.ipynb) – notebook
+- [`zad2.pdf`](zad2.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

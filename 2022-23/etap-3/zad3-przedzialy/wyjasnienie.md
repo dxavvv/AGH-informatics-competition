@@ -1,17 +1,40 @@
 # Zadanie 3: Przedziały
 *Etap III, 2022/23*
 
-## Treść
+## 1. Treść
 
 Przedziały domknięte $[a_i,b_i]$ generuje funkcja `gen(X,Y)` (generator liniowy modulo $2^{32}$, $X,Y\in[5,10^6]$). Znaleźć przedział zawierający najwięcej innych przedziałów i wypisać ich liczbę.
 
 **Przykład:** `5 10` $\Rightarrow$ `3`.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+5 10
+```
+Wyjście:
+```
+3
+```
+
+## 3. Intuicja
+
+Przedział j jest zawarty w i, gdy a_j≥a_i i b_j≤b_i – dominacja dwuwymiarowa.
+
+## 4. Algorytm
 
 Przedział $j$ jest zawarty w $i$ wtedy i tylko wtedy, gdy $a_j\ge a_i$ i $b_j\le b_i$. Sortujemy przedziały malejąco po $a$ i przetwarzamy grupami o równym $a$; do drzewa Fenwicka (indeksowanego wartością $b$) dodajemy całą grupę, a potem dla każdego jej przedziału zliczamy dodane z $b_j\le b_i$ (minus 1 – on sam). Identyczne przedziały liczą się jako zawarte.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Sortując malejąco po a i grupując po a, każde zapytanie o b_j≤b_i zlicza dokładnie przedziały zawarte w i.
+
+## 6. Przykład krok po kroku
+
+Przykład: gen(5,10) ⇒ [3,6],[3,6],[5,6],[3,4],[1,4]; pierwszy zawiera [3,6],[5,6],[3,4] – odliczamy siebie ⇒ 3.
+
+## 7. Kod krok po kroku
 
 Przedziały generuje funkcja gen(X, Y) (generator liniowy mod 2^32).
 Szukamy przedziału zawierającego najwięcej innych przedziałów
@@ -36,7 +59,6 @@ def generuj(x, y):
         przedzialy.append((a, b))
     return przedzialy
 ```
-
 
 ### `rozwiazanie`
 
@@ -74,26 +96,32 @@ def rozwiazanie(przedzialy, y):
     return najlepszy
 ```
 
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+## 8. Złożoność
 
-## Złożoność
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(X\log Y)$ | $O(Y)$ |
+| Podejście naiwne (porównanie każdej pary przedziałów) | $O(X^2)$ | – |
 
-$O(X\log Y)$.
+**Dlaczego tak:** Sortowanie O(X log X), drzewo Fenwicka O(log Y) na zapytanie. Pamięć: tablica Fenwicka O(Y).
 
-## Przykład
+Zmienna *n*: X – liczba przedziałów.
 
-Wejście:
-```
-5 10
-```
-Wyjście:
-```
-3
-```
+Dla n = 10⁶ (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 2,0·10⁷ operacji, a podejście naiwne (porównanie każdej pary przedziałów) – ≈ 1,0·10¹².
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Identyczne przedziały wzajemnie się zawierają.
 
 ## Pliki
 
-- [`zad3.py`](zad3.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad3.cpp`](zad3.cpp) — rozwiązanie w C++17
-- [`zad3.ipynb`](zad3.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad3.py`](zad3.py) – Python
+- [`zad3.cpp`](zad3.cpp) – C++17
+- [`zad3.ipynb`](zad3.ipynb) – notebook
+- [`zad3.pdf`](zad3.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres

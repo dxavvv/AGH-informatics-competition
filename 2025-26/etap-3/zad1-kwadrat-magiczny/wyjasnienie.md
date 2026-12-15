@@ -1,15 +1,42 @@
 # Zadanie 1: Kwadrat magiczny
 *Etap III, 2025/26*
 
-## Treść
+## 1. Treść
 
 Dany jest uszkodzony kwadrat magiczny $N\times N$ ($3\le N\le100$): ktoś zamienił miejscami wartości dwóch pól. Wypisać sumę współrzędnych (wiersz i kolumna, od 0) obu zamienionych pól.
 
-## Pomysł i algorytm
+## 2. Przykład
+
+Wejście:
+```
+4
+55 13 19 46
+22 40 37 31
+34 28 25 43
+16 49 52 10
+```
+Wyjście:
+```
+5
+```
+
+## 3. Intuicja
+
+Zamienione pola leżą na liniach o złej sumie; tylko O(N) pól może być kandydatem.
+
+## 4. Algorytm
 
 Zamiana nie zmienia sumy wszystkich liczb, więc suma magiczna to $S=\text{suma}/N$. Liczymy sumy wierszy, kolumn i obu przekątnych; „złe” linie to te z sumą $\ne S$. Każde zamienione pole leży na złej linii, więc kandydatów jest $O(N)$. Dla pary kandydatów o wartościach $u\ne v$ aktualizujemy sumy dotkniętych linii o $\pm(v-u)$ i sprawdzamy w $O(1)$, czy wszystkie złe linie są naprawione, a dotknięte linie mają sumę $S$.
 
-## Krok po kroku (przejście przez kod)
+## 5. Dlaczego to działa
+
+Po zamianie dwóch pól sumy tylko 2–4 linii się zmieniają, więc po zamianie próbnej sprawdzamy w O(1), czy wszystkie linie wracają do S.
+
+## 6. Przykład krok po kroku
+
+Przykład z PDF: zamienione 19 (3,0) i 16 (0,2) ⇒ 3+0+0+2=5.
+
+## 7. Kod krok po kroku
 
 Ktoś zamienił miejscami dwa pola poprawnego kwadratu magicznego. Wypisujemy
 sumę współrzędnych (wiersz+kolumna, indeksy od 0) obu zamienionych pól.
@@ -65,29 +92,32 @@ def rozwiazanie(a):
 
 1. linie: wiersze 0..n-1, kolumny n..2n-1, przekątne 2n (główna) i 2n+1
 
-**Wejście/wyjście (`main`)** — wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
+### `main`
+Wczytuje dane ze standardowego wejścia, wywołuje rozwiązanie i wypisuje wynik.
 
-## Złożoność
+## 8. Złożoność
 
-$O(N^2)$ na obliczenie sum plus $O(N^2)$ par kandydatów.
+| | Czas | Pamięć |
+|---|---|---|
+| **To rozwiązanie** | $O(N^2)$ | $O(N^2)$ |
+| Podejście naiwne (sprawdzanie wszystkich par pól po zamianie) | $O(N^6)$ | – |
 
-## Przykład
+**Dlaczego tak:** Sumy linii O(N²); kandydatów O(N), par O(N²), każda sprawdzana w O(1). Pamięć: macierz.
 
-Wejście:
-```
-4
-55 13 19 46
-22 40 37 31
-34 28 25 43
-16 49 52 10
-```
-Wyjście:
-```
-5
-```
+Zmienna *n*: N – bok kwadratu.
+
+Dla n = 100 (maksymalny rozmiar danych) rozwiązanie wykonuje ≈ 1,0·10⁴ operacji, a podejście naiwne (sprawdzanie wszystkich par pól po zamianie) – ≈ 1,0·10⁶.
+
+![Wykres złożoności](zlozonosc.svg)
+
+## 9. Przypadki brzegowe
+
+Pola na wspólnej linii; przekątne jako dodatkowe linie.
 
 ## Pliki
 
-- [`zad1.py`](zad1.py) — rozwiązanie w Pythonie (czyta stdin)
-- [`zad1.cpp`](zad1.cpp) — rozwiązanie w C++17
-- [`zad1.ipynb`](zad1.ipynb) — notebook z objaśnieniem krok po kroku
+- [`zad1.py`](zad1.py) – Python
+- [`zad1.cpp`](zad1.cpp) – C++17
+- [`zad1.ipynb`](zad1.ipynb) – notebook
+- [`zad1.pdf`](zad1.pdf) – opis w PDF
+- [`zlozonosc.svg`](zlozonosc.svg) – wykres
