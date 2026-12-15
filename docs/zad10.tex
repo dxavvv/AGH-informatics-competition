@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 10: Square flips\\\large Etap I, 2024/2025}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Mamy $n$ klocków ($n\le10^5$) opisanych napisem z \texttt{b}/\texttt{w}. W jednym kroku odwracamy $K$ kolejnych klocków. Wyznaczyć minimalną liczbę kroków, po których wszystkie klocki są białe, lub $-1$.
+
+\textbf{Przykład:} \texttt{8 3 bbbwbwwb} $\Rightarrow$ \texttt{3}.
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Najlewszy czarny klocek $i$ można poprawić tylko odwróceniem okna zaczynającego się w $i$, więc jest to ruch wymuszony (zachłannie).
+  \item Jeśli $i+K>n$, odpowiedź to $-1$.
+  \item Aby nie odwracać okien fizycznie, utrzymujemy parzystość liczby odwróceń obejmujących bieżący klocek i tablicę różnicową zakończeń okien.
+\end{itemize}
+
+\section*{Złożoność}
+Czas i pamięć $O(n)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad10.cpp}, \texttt{python/zad10.py}.
+\end{document}

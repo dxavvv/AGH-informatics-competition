@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 11: Uncrossed lines\\\large Etap I, 2024/2025}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dane są tablice $T_1,T_2$ ($n_1,n_2\le500$). Łączymy odcinkami równe liczby $T_1[i]=T_2[j]$ tak, by odcinki się nie przecinały i nie dzieliły końców. Wyznaczyć największą liczbę odcinków.
+
+\textbf{Przykład:} \texttt{1 3 7 1 7 5} i \texttt{1 9 2 5 1} $\Rightarrow$ \texttt{2}.
+
+\section*{Algorytm}
+Nieprzecinające się odcinki zachowują kolejność w obu tablicach, więc zadanie to najdłuższy wspólny podciąg (LCS):
+$dp[i][j]=dp[i-1][j-1]+1$ gdy $T_1[i]=T_2[j]$, w przeciwnym razie $\max(dp[i-1][j],dp[i][j-1])$.
+
+\section*{Złożoność}
+Czas $O(n_1n_2)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad11.cpp}, \texttt{python/zad11.py}.
+\end{document}

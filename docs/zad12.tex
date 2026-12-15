@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 12: Maximal dot product\\\large Etap I, 2024/2025}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dane są tablice \texttt{nums1}, \texttt{nums2} ($\le500$ elementów, wartości z $[-1000,1000]$). Znaleźć największy iloczyn skalarny niepustych podciągów o tej samej długości.
+
+\textbf{Przykłady:} \texttt{2 1 -2 5} i \texttt{3 0 -6} $\Rightarrow$ \texttt{18}; \texttt{-1 -1} i \texttt{1 1} $\Rightarrow$ \texttt{-1}.
+
+\section*{Algorytm}
+DP: $dp[i][j]$ to maksimum dla prefiksów długości $i$ i $j$.
+\[dp[i][j]=\max\bigl(dp[i-1][j],\ dp[i][j-1],\ a_ib_j+\max(0,dp[i-1][j-1])\bigr),\]
+gdzie wyraz $\max(0,\cdot)$ oznacza, że parę $(a_i,b_j)$ możemy zacząć od nowa (podciąg niepusty). Początkowo $dp=-\infty$. Wynik: $dp[n_1][n_2]$ (może być ujemny).
+
+\section*{Złożoność}
+Czas $O(n_1n_2)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad12.cpp}, \texttt{python/zad12.py}.
+\end{document}

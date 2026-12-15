@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 15: Słowo\\\large Etap I, 2023/2024}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Słowo z małych liter ($3\le N\le100$) tniemy na co najmniej dwa kawałki, z których każdy zawiera samogłoskę. Policzyć liczbę sposobów cięcia. Przyjęto samogłoski \texttt{a,e,i,o,u,y}.
+
+\textbf{Przykład:} \texttt{ocena} $\Rightarrow$ \texttt{8}.
+
+\section*{Algorytm}
+DP: $f[i]$ -- liczba podziałów prefiksu długości $i$ na kawałki z samogłoską, $f[0]=1$, $f[i]=\sum_{j<i,\ s[j..i)\text{ ma samogłoskę}}f[j]$. Wynik $f[N]-1$ (odejmujemy podział na jeden kawałek). Wyniki sięgają $2^{98}$: w C++ \texttt{unsigned \_\_int128}.
+
+\section*{Złożoność}
+Czas $O(N^3)$ (lub $O(N^2)$ ze skumulowaną informacją o samogłoskach).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad15.cpp}, \texttt{python/zad15.py}.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 14: Zgodny sąsiad\\\large Etap I, 2023/2024}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Liczby są zgodne, gdy dzielą się przez te same liczby pierwsze (mają ten sam zbiór dzielników pierwszych), np. $(6,24)$, $(40,50)$. Ciąg: $A_{n+1}=(3A_n)\bmod53$. Tablica $N\times N$ ($N\le1000$) jest wypełniona wierszami wyrazami ciągu, $A_1\in[1,100]$. Policzyć pola mające co najmniej jednego zgodnego sąsiada (4 kierunki).
+
+\textbf{Przykład:} $N=4$, $A_1=9$ $\Rightarrow$ \texttt{4}.
+
+\section*{Algorytm}
+Każdej wartości przypisujemy maskę bitową jej dzielników pierwszych ($\le100$; 25 liczb pierwszych). Zgodność to równość masek (zero ma osobny kod, bo dzieli się przez wszystkie). Generujemy tablicę i dla każdego pola porównujemy maski z czterema sąsiadami.
+
+\section*{Złożoność}
+Czas i pamięć $O(N^2)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad14.cpp}, \texttt{python/zad14.py}.
+\end{document}
