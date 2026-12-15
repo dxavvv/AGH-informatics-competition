@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 26: Pary\\\large Etap I, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Element $A_i$ ma parę, jeśli istnieje element $A_j\ne A_i$ z przedziału $[A_i-K,A_i+K]$. Policzyć elementy mające parę ($N,K\le10^6$).
+
+\textbf{Przykład:} \texttt{5 5 7 9 15 2 15}, $K=3\Rightarrow$ \texttt{5}.
+
+\section*{Algorytm}
+Sortujemy unikalne wartości z krotnościami. Wartość $x$ ma parę wtedy i tylko wtedy, gdy jej sąsiad w posortowanej liście unikalnych wartości (poprzedni lub następny) różni się od niej o co najwyżej $K$. Sumujemy krotności takich wartości.
+
+\section*{Złożoność}
+$O(N\log N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad26.cpp}, \texttt{python/zad26.py}.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 29: Labirynt z usunięciem ściany\\\large Etap I, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Labirynt $R\times C$ ($\le100$), start $(0,0)$, cel $(R-1,C-1)$ nieosiągalny. W jednym kroku można usunąć jedną ścianę przylegającą do bieżącej pozycji. Policzyć ściany, których usunięcie umożliwia dojście do celu.
+
+\textbf{Przykłady:} z treści $\Rightarrow$ \texttt{3} oraz \texttt{1}.
+
+\section*{Algorytm}
+BFS wyznacza region $S$ osiągalny ze startu i region $T$ pól, z których można dojść do celu ($S\cap T=\emptyset$). Ściana spełnia warunek wtedy i tylko wtedy, gdy sąsiaduje (w 4 kierunkach) z polem z $S$ oraz z polem z $T$. Zliczamy takie ściany.
+
+\section*{Złożoność}
+$O(RC)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad29.cpp}, \texttt{python/zad29.py}.
+\end{document}

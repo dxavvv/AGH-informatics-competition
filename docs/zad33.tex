@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 33: Król i pionki\\\large Etap I, 2019/2020}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Na szachownicy $N\times N$ ($N<500$) stoi $M<50$ białych pionków. Czarny król z $(0,0)$ ma dotrzeć do $(N-1,N-1)$, bijąc po drodze wszystkie pionki. Wyznaczyć minimalną liczbę ruchów króla.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{21}.
+
+\section*{Algorytm}
+Odległość króla między polami to odległość Czebyszewa $\max(|\Delta r|,|\Delta c|)$. Zadanie to problem komiwojażera (najkrótsza trasa start $\to$ wszystkie pionki $\to$ cel). Dla małego $M$ (Python $\le13$, C++ $\le18$) stosujemy dokładny algorytm Helda--Karpa: $dp[mask][i]$ -- minimalna długość trasy odwiedzającej zbiór $mask$ i kończącej się w pionku $i$. Dla większego $M$ używamy heurystyki (najbliższy sąsiad + 2-opt), która \textbf{nie gwarantuje} optimum, bo problem jest NP-trudny.
+
+\section*{Złożoność}
+Dokładnie: $O(2^MM^2)$. Heurystyka: $O(M^2)$ na iterację poprawy.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad33.cpp}, \texttt{python/zad33.py}.
+\end{document}

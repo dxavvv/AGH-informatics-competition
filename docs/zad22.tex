@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 22: Liczba pierwsza\\\large Etap I, 2022/2023}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Znaleźć najmniejszą liczbę pierwszą o sumie cyfr $N$ ($2\le N\le100$) i cyfrach w porządku niemalejącym. Gdy nie istnieje: \texttt{BRAK}.
+
+\textbf{Przykład:} $N=13\Rightarrow$ \texttt{67}.
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Jeśli $3\mid N$ i $N\ne3$, liczba jest podzielna przez 3, a więc złożona -- \texttt{BRAK}.
+  \item W przeciwnym razie sprawdzamy kolejne długości (od $\lceil N/9\rceil$), a w obrębie długości niemalejące ciągi cyfr o sumie $N$ w kolejności leksykograficznej (czyli rosnąco liczbowo). Pierwsza znaleziona liczba pierwsza jest odpowiedzią.
+  \item Test pierwszości: deterministyczny Miller--Rabin. Wersja C++ przeszukuje do 18 cyfr (64 bity); wystarcza dla $N\le100$ (min.\ długość to 12).
+\end{itemize}
+
+\section*{Złożoność}
+Liczba kandydatów dla danej długości jest niewielka (ciągi niemalejące), a pierwszą znajdujemy szybko (gęstość liczb pierwszych $\approx1/\ln x$).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad22.cpp}, \texttt{python/zad22.py}.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 20: Liczby złożone\\\large Etap I, 2022/2023}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Do zbudowania liczby w systemie dwójkowym używamy dokładnie $A$ zer i $B$ jedynek ($1\le A,B\le10$), a najstarszy bit to 1. Policzyć, ile takich liczb jest złożonych.
+
+\textbf{Przykład:} \texttt{3 2} $\Rightarrow$ \texttt{3} (18, 20, 24).
+
+\section*{Algorytm}
+Liczby mają $A+B\le20$ bitów, więc są mniejsze od $2^{20}$. Sito Eratostenesa do $2^{A+B}$, potem przegląd wszystkich liczb z najstarszym bitem 1 i dokładnie $B$ jedynkami (w Pythonie: kombinacje pozycji pozostałych $B-1$ jedynek). Liczba $>1$ nie będąca pierwszą jest złożona.
+
+\section*{Złożoność}
+$O(2^{A+B}\log\log)$ dla sita.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad20.cpp}, \texttt{python/zad20.py}.
+\end{document}

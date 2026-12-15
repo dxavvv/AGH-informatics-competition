@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 27: Jednokwadratowe liczby pierwsze\\\large Etap I, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Liczbę nazywamy jednokwadratową, gdy iteracja sumy kwadratów cyfr kończy się wynikiem 1. Znaleźć $K$-tą liczbę w przedziale $[L,U]$ ($U\le10^9$), która jest jednocześnie pierwsza i jednokwadratowa, lub $-1$.
+
+\textbf{Przykłady:} \texttt{1 30 3} $\Rightarrow$ \texttt{19}; \texttt{12 33 5} $\Rightarrow$ \texttt{-1}.
+
+\section*{Algorytm}
+Sito segmentowe: pierwsze do $\sqrt U$, potem przesiewamy kolejne segmenty $[L,U]$. Dla każdej liczby pierwszej liczymy sumę kwadratów cyfr (tablica sum dla bloków trzycyfrowych); wartość nie przekracza 730, więc jej szczęśliwość mamy w małej tablicy. Zliczamy do $K$-tej.
+
+\section*{Złożoność}
+$O((U-L)\log\log U)$. Czysty Python jest wolny dla pełnego zakresu $10^9$ (zalecany C++).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad27.cpp}, \texttt{python/zad27.py}.
+\end{document}

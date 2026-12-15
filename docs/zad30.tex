@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 30: Odcinki\\\large Etap I, 2019/2020}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Z odcinków o długości $AL$ budujemy $N$ odcinków o długości $DL$ (operacje: przecięcie, sklejenie), używając najmniej oryginałów, a przy tym najmniej cięć. Wypisać minimalną liczbę cięć.
+
+\textbf{Przykłady:} \texttt{4 5 4} $\Rightarrow$ \texttt{3}; \texttt{5 500 1000} $\Rightarrow$ \texttt{3}.
+
+\section*{Algorytm}
+Minimalna liczba oryginałów to $\lceil N\cdot DL/AL\rceil$. Układamy oryginały jeden za drugim (sklejanie jest bezkosztowe); granice docelowych odcinków wypadają w punktach $j\cdot DL$, $j=1..N$. Cięcie jest konieczne dokładnie w tych punktach, które nie są granicą oryginału, tj.\ gdy $(j\cdot DL)\bmod AL\ne0$ (dla $j=N$ jest to odcięcie reszty ostatniego oryginału).
+
+\section*{Złożoność}
+$O(N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad30.cpp}, \texttt{python/zad30.py}.
+\end{document}

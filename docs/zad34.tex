@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 34: Podział studentów\\\large Etap I, 2019/2020}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Podzielić $N\le300$ studentów na dwie równoliczne grupy o równych sumach punktów ($0\le W\le200$). Odpowiedź \texttt{TAK}/\texttt{NIE}.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{TAK}.
+
+\section*{Algorytm}
+Konieczne: $N$ parzyste i suma $S$ parzysta. Szukamy podzbioru $N/2$ elementów o sumie $S/2$. DP: $dp[k]$ -- bitset osiągalnych sum przy użyciu dokładnie $k$ elementów; dla każdego $x$ i $k$ malejąco: $dp[k+1]\mathrel{|}=dp[k]\ll x$. Odpowiedź: bit $S/2$ w $dp[N/2]$.
+
+\section*{Złożoność}
+$O(N\cdot N/2\cdot S/64)$ (bitsety).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad34.cpp}, \texttt{python/zad34.py}.
+\end{document}

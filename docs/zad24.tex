@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 24: Macierz: rotacje, zapytania, aktualizacje\\\large Etap I, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Macierz $N\times N$ ($N\le1000$) i $M$ operacji: \texttt{A S} -- obrót o $S$ stopni (wielokrotność $90^\circ$, w prawo), \texttt{Q R C} -- wartość pola, \texttt{U R C V} -- zmiana pola \emph{macierzy początkowej} na $V$ (poprzednie obroty obowiązują już na zaktualizowanej macierzy).
+
+\textbf{Przykład:} z treści, odpowiedzi \texttt{3 1 4 6}.
+
+\section*{Algorytm}
+Nie obracamy macierzy. Utrzymujemy $k=\sum S/90 \bmod 4$. Zapytanie $(r,c)$ po $k$ obrotach w prawo odpowiada polu macierzy początkowej, które otrzymujemy $k$-krotnie stosując $(r,c)\mapsto(N-1-c,\,r)$ (bo po jednym obrocie $nowa[r][c]=stara[N-1-c][r]$). Aktualizacja zmienia bezpośrednio element macierzy początkowej.
+
+\section*{Złożoność}
+Wczytanie $O(N^2)$, każda operacja $O(1)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad24.cpp}, \texttt{python/zad24.py}.
+\end{document}

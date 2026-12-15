@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 28: Równanie A+B+C+D=E\\\large Etap I, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Niech $p$ to ciąg liczb pierwszych, $q[i]=p[i]\,p[i+D]$ dla $i<N$ ($N,D\le2500$). Policzyć rozwiązania $A+B+C+D=E$ takie, że $A\le B\le C\le D$ i wszystkie liczby należą do $\{q[0],\dots,q[N-1]\}$.
+
+\textbf{Przykłady:} \texttt{15 1} $\Rightarrow$ \texttt{2}; \texttt{2470 0} $\Rightarrow$ \texttt{0}.
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Parzystość: tylko $q[0]$ jest parzyste. Ponieważ $E\ge4q[0]>q[0]$, $E$ jest nieparzyste, więc wśród $A,B,C,D$ liczba wyrazów równych $q[0]$ jest nieparzysta: 1 albo 3.
+  \item 3 wyrazy: $3q[0]+q[d]\in Q$ -- sprawdzenie w zbiorze, $O(N)$.
+  \item 1 wyraz: $A=q[0]$, szukamy $b\le c\le d$, $e$ z $q[b]+q[c]+q[d]=q[e]-q[0]$. Łączymy w środku po $c$: iterując $c$ malejąco wstawiamy do słownika sumy $Y=q[e]-q[0]-q[d]$ dla $d\ge c$ (tylko $Y\le2q[c]$) i dla każdego $b\le c$ dodajemy liczbę wystąpień $q[b]+q[c]$.
+\end{itemize}
+
+\section*{Złożoność}
+$O(N^2)$ operacji na słowniku (z przycinaniem), pamięć rzędu kilku milionów wpisów.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad28.cpp}, \texttt{python/zad28.py}.
+\end{document}
