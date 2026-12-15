@@ -1,0 +1,31 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 07: Podział\\\large Etap I, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest ciąg $N$ cyfr ($9\le N\le99$). Tniemy go na co najmniej dwa kawałki będące liczbami pierwszymi, w żadnym kawałku cyfry się nie powtarzają. Należy wypisać minimalną liczbę kawałków lub \texttt{BRAK}.
+
+\textbf{Przykład:} \texttt{1374121319} $\Rightarrow$ \texttt{5} (137|41|2|13|19).
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Kawałek bez powtórzeń cyfr ma najwyżej 10 cyfr, więc jest to liczba $<10^{10}$.
+  \item DP: $dp[j]=\min_{i<j}(dp[i]+1)$, gdy $s[i..j)$ nie zaczyna się od zera, ma różne cyfry i jest pierwsze. $dp[0]=0$.
+  \item Zakaz pojedynczego kawałka: pomijamy przejście $0\to N$.
+  \item Pierwszość: dzielenie próbne do $\sqrt n$ (C++) lub test Millera--Rabina (Python).
+\end{itemize}
+
+\section*{Złożoność}
+$O(N\cdot10)$ testów pierwszości; dzielenie próbne $O(10^5)$ na test.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad07.cpp}, \texttt{python/zad07.py}.
+\end{document}

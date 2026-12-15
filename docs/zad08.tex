@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 08: Skoczek\\\large Etap I, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Tablica ma $N$ pól ($10\le N\le100$) z napojami energetycznymi $C_i\in[0,9]$. Skoczek zaczyna na pierwszym polu z energią 0, skacze w prawo; skok $i\to j$ kosztuje $j-i$ energii (nie może spaść poniżej 0). Po wylądowaniu (także na starcie) dodaje się napój z danego pola. Należy znaleźć minimalną liczbę skoków do ostatniego pola lub \texttt{BRAK}.
+
+\textbf{Przykład:} \texttt{2 0 3 0 3 0 3 0 0 1} $\Rightarrow$ \texttt{4}.
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Stan to para (pole $i$, energia $e$); energia nie przekracza $9N$.
+  \item BFS od stanu $(0,C_0)$. Z $(i,e)$ przechodzimy do $(j,\,e-(j-i)+C_j)$ dla $i<j\le i+e$.
+  \item Pierwsze osiągnięcie dowolnego stanu $(N-1,\cdot)$ daje minimum. Brak $\Rightarrow$ \texttt{BRAK}.
+\end{itemize}
+
+\section*{Złożoność}
+Stanów $O(N\cdot 9N)$, każdy ma $O(N)$ przejść: $O(9N^3)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad08.cpp}, \texttt{python/zad08.py}.
+\end{document}

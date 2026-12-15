@@ -1,0 +1,30 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 05: Algebraf\\\large Etap I, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Algebraf to łamigłówka arytmetyczna, w której cyfry zastąpiono literami $A,B,\dots$ (różne litery -- różne cyfry). Dane jest $N\le10$ równań postaci \texttt{ARG1+ARG2=WYNIK}. Cyfry są niezerowe, liter jest co najwyżej 9. Należy wypisać cyfry odpowiadające kolejnym literom alfabetu lub \texttt{BRAK}, gdy rozwiązanie nie jest jednoznaczne.
+
+\textbf{Przykład:} \texttt{ABC+DEF=EGH}, \texttt{BCF+FBH=IFE}, \texttt{AAA+BBB=CCC} $\Rightarrow$ \texttt{123456798}.
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Każde równanie zapisujemy jako $\sum_\ell w_\ell\cdot c_\ell=0$, gdzie $w_\ell$ to suma potęg 10 przy literze $\ell$ w argumentach minus w wyniku.
+  \item Przeszukiwanie z nawrotami: litery po kolei dostają różne cyfry $1..9$; w liściu sprawdzamy wszystkie równania.
+  \item Zliczamy rozwiązania; po znalezieniu drugiego przerywamy. Dokładnie jedno $\Rightarrow$ wypisujemy je, inaczej \texttt{BRAK}.
+\end{itemize}
+
+\section*{Złożoność}
+Co najwyżej $9!=362880$ przypisań, każde sprawdzane w $O(N\cdot 9)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad05.cpp}, \texttt{python/zad05.py}.
+\end{document}
