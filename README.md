@@ -1,163 +1,133 @@
 # AGH Informatics Competition
 
-Rozwiązania zadań z informatyki (etap I i etap III) Olimpiady Diament AGH.
-Źródło zadań: https://www.diament.agh.edu.pl/kategoria-zadan/informatyka/
-(etap II to matematyka – pominięty).
+Rozwiązania zadań z informatyki (**etap I** i **etap III**) olimpiady Diament AGH.
+Źródło: https://www.diament.agh.edu.pl/kategoria-zadan/informatyka/ (etap II to matematyka – pominięty).
 
 ## Struktura
 
-| Katalog | Zawartość |
-|---|---|
-| `cpp/zadXX.cpp` | rozwiązanie C++17 |
-| `python/zadXX.py` | rozwiązanie Python 3 (czyta ze standardowego wejścia) |
-| `docs/zadXX.tex` | opis: treść, algorytm, złożoność, implementacja |
-| `docs/zadXX.pdf` | skompilowany opis (`pdflatex docs/zadXX.tex`) |
-| `notebooks/zadXX.ipynb` | opcjonalnie, ten sam kod w Jupyterze |
+```
+ROK/                      np. 2022-23
+└── etap-1/  lub etap-3/
+    ├── tresci.md         treści wszystkich zadań etapu (tekst)
+    ├── tresci.pdf        oryginalny PDF z treściami
+    └── zadN-nazwa/
+        ├── zadN.cpp          rozwiązanie C++17 (komentarze po polsku)
+        ├── zadN.py           rozwiązanie Python 3 (komentarze po polsku, czyta stdin)
+        ├── wyjasnienie.md    treść, pomysł, kod krok po kroku, złożoność, przykład
+        └── zadN.ipynb        notebook: ten sam opis + kod podzielony na kroki + uruchomienie na przykładzie
+```
 
 ## Uruchamianie
 
 ```bash
-g++ -std=c++17 -O2 cpp/zad01.cpp -o zad01 && ./zad01 < wejscie.txt
-python3 python/zad01.py < wejscie.txt
+cd 2022-23/etap-1/zad4-labirynt
+g++ -std=c++17 -O2 zad4.cpp -o zad4 && ./zad4 < wejscie.txt
+python3 zad4.py < wejscie.txt
+jupyter notebook zad4.ipynb
 ```
 
 ## Lista zadań
 
-Numeracja `zadXX` jest globalna (kolejność dodawania). Dla każdego zadania są: `cpp/`, `python/`, `docs/*.tex`.
+### 2017/18 — etap 3  ([treści](2017-18/etap-3/tresci.md))
+- [1. liczby armstronga odwrocenie](2017-18/etap-3/zad1-liczby-armstronga-odwrocenie/wyjasnienie.md)
+- [2. fibonacci sumy fragmentow](2017-18/etap-3/zad2-fibonacci-sumy-fragmentow/wyjasnienie.md)
+- [3. wspolna cyfra](2017-18/etap-3/zad3-wspolna-cyfra/wyjasnienie.md)
+- [4. skoki po czynnikach pierwszych](2017-18/etap-3/zad4-skoki-po-czynnikach-pierwszych/wyjasnienie.md)
+- [5. podzial na liczby pierwsze](2017-18/etap-3/zad5-podzial-na-liczby-pierwsze/wyjasnienie.md)
+- [6. najmniejsza nieosiagalna suma](2017-18/etap-3/zad6-najmniejsza-nieosiagalna-suma/wyjasnienie.md)
 
-### Etap I 2026/27
-| Nr | Tytuł |
-|---|---|
-| zad01 | Fraction |
-| zad02 | Lamps |
-| zad03 | Binary sequences |
-| zad04 | Trip |
+### 2018/19 — etap 3  ([treści](2018-19/etap-3/tresci.md))
+- [1. ostatnia niezerowa cyfra silni](2018-19/etap-3/zad1-ostatnia-niezerowa-cyfra-silni/wyjasnienie.md)
+- [2. super palindromy pierwsze](2018-19/etap-3/zad2-super-palindromy-pierwsze/wyjasnienie.md)
+- [3. cyfry pierwiastka](2018-19/etap-3/zad3-cyfry-pierwiastka/wyjasnienie.md)
+- [4. kwadrat z najwieksza liczba punktow](2018-19/etap-3/zad4-kwadrat-z-najwieksza-liczba-punktow/wyjasnienie.md)
+- [5. kolejne jedynki](2018-19/etap-3/zad5-kolejne-jedynki/wyjasnienie.md)
+- [6. dekompresja](2018-19/etap-3/zad6-dekompresja/wyjasnienie.md)
 
-### Etap I 2025/26
-| Nr | Tytuł |
-|---|---|
-| zad05 | Algebraf |
-| zad06 | Palindrom |
-| zad07 | Podział |
-| zad08 | Skoczek |
+### 2019/20 — etap 1  ([treści](2019-20/etap-1/tresci.md))
+- [1. odcinki](2019-20/etap-1/zad1-odcinki/wyjasnienie.md)
+- [2. ukryte liczby pierwsze](2019-20/etap-1/zad2-ukryte-liczby-pierwsze/wyjasnienie.md)
+- [3. xor](2019-20/etap-1/zad3-xor/wyjasnienie.md)
+- [4. krol i pionki](2019-20/etap-1/zad4-krol-i-pionki/wyjasnienie.md)
+- [5. podzial studentow](2019-20/etap-1/zad5-podzial-studentow/wyjasnienie.md)
+- [6. wieze](2019-20/etap-1/zad6-wieze/wyjasnienie.md)
 
-### Etap I 2024/25
-| Nr | Tytuł |
-|---|---|
-| zad09 | Number of islands |
-| zad10 | Square flips |
-| zad11 | Uncrossed lines |
-| zad12 | Maximal dot product |
+### 2020/21 — etap 1  ([treści](2020-21/etap-1/tresci.md))
+- [1. macierz](2020-21/etap-1/zad1-macierz/wyjasnienie.md)
+- [2. polowienie](2020-21/etap-1/zad2-polowienie/wyjasnienie.md)
+- [3. pary](2020-21/etap-1/zad3-pary/wyjasnienie.md)
+- [4. jednokwadratowe liczby pierwsze](2020-21/etap-1/zad4-jednokwadratowe-liczby-pierwsze/wyjasnienie.md)
+- [5. rownanie a b c d e](2020-21/etap-1/zad5-rownanie-a-b-c-d-e/wyjasnienie.md)
+- [6. labirynt z usunieciem sciany](2020-21/etap-1/zad6-labirynt-z-usunieciem-sciany/wyjasnienie.md)
 
-### Etap I 2023/24
-| Nr | Tytuł |
-|---|---|
-| zad13 | Liczba e |
-| zad14 | Zgodny sąsiad |
-| zad15 | Słowo |
-| zad16 | Działki |
-| zad17 | Wyspy |
+### 2020/21 — etap 3  ([treści](2020-21/etap-3/tresci.md))
+- [1. last digit](2020-21/etap-3/zad1-last-digit/wyjasnienie.md)
+- [2. odd divisor](2020-21/etap-3/zad2-odd-divisor/wyjasnienie.md)
+- [3. najwiekszy substring](2020-21/etap-3/zad3-najwiekszy-substring/wyjasnienie.md)
+- [4. ring](2020-21/etap-3/zad4-ring/wyjasnienie.md)
+- [5. the or game](2020-21/etap-3/zad5-the-or-game/wyjasnienie.md)
 
-### Etap I 2022/23
-| Nr | Tytuł |
-|---|---|
-| zad18 | Fibonacci (zadanie testowe) |
-| zad19 | Liczba wymierna |
-| zad20 | Liczby złożone |
-| zad21 | Labirynt |
-| zad22 | Liczba pierwsza |
-| zad23 | Ciąg |
+### 2022/23 — etap 1  ([treści](2022-23/etap-1/tresci.md))
+- [1. fibonacci zadanie testowe](2022-23/etap-1/zad1-fibonacci-zadanie-testowe/wyjasnienie.md)
+- [2. liczba wymierna](2022-23/etap-1/zad2-liczba-wymierna/wyjasnienie.md)
+- [3. liczby zlozone](2022-23/etap-1/zad3-liczby-zlozone/wyjasnienie.md)
+- [4. labirynt](2022-23/etap-1/zad4-labirynt/wyjasnienie.md)
+- [5. liczba pierwsza](2022-23/etap-1/zad5-liczba-pierwsza/wyjasnienie.md)
+- [6. ciag](2022-23/etap-1/zad6-ciag/wyjasnienie.md)
 
-### Etap I 2020/21
-| Nr | Tytuł |
-|---|---|
-| zad24 | Macierz |
-| zad25 | Połowienie |
-| zad26 | Pary |
-| zad27 | Jednokwadratowe liczby pierwsze |
-| zad28 | Równanie A+B+C+D=E |
-| zad29 | Labirynt z usunięciem ściany |
+### 2022/23 — etap 3  ([treści](2022-23/etap-3/tresci.md))
+- [1. sudoku](2022-23/etap-3/zad1-sudoku/wyjasnienie.md)
+- [2. przekatne](2022-23/etap-3/zad2-przekatne/wyjasnienie.md)
+- [3. przedzialy](2022-23/etap-3/zad3-przedzialy/wyjasnienie.md)
+- [4. rurociag](2022-23/etap-3/zad4-rurociag/wyjasnienie.md)
+- [5. przelot](2022-23/etap-3/zad5-przelot/wyjasnienie.md)
 
-### Etap I 2019/20
-| Nr | Tytuł |
-|---|---|
-| zad30 | Odcinki |
-| zad31 | Ukryte liczby pierwsze |
-| zad32 | XOR |
-| zad33 | Król i pionki |
-| zad34 | Podział studentów |
-| zad35 | Wieże |
+### 2023/24 — etap 1  ([treści](2023-24/etap-1/tresci.md))
+- [1. liczba e](2023-24/etap-1/zad1-liczba-e/wyjasnienie.md)
+- [2. zgodny sasiad](2023-24/etap-1/zad2-zgodny-sasiad/wyjasnienie.md)
+- [3. slowo](2023-24/etap-1/zad3-slowo/wyjasnienie.md)
+- [4. dzialki](2023-24/etap-1/zad4-dzialki/wyjasnienie.md)
+- [5. wyspy](2023-24/etap-1/zad5-wyspy/wyjasnienie.md)
 
-### Etap III 2025/26
-| Nr | Tytuł |
-|---|---|
-| zad36 | Kwadrat magiczny |
-| zad37 | Liczby Armstronga |
-| zad38 | Przesuwanka |
-| zad39 | Tautologia |
+### 2023/24 — etap 3  ([treści](2023-24/etap-3/tresci.md))
+- [1. ciag arytmetyczny](2023-24/etap-3/zad1-ciag-arytmetyczny/wyjasnienie.md)
+- [2. ogrod z lustrami](2023-24/etap-3/zad2-ogrod-z-lustrami/wyjasnienie.md)
+- [3. podciag](2023-24/etap-3/zad3-podciag/wyjasnienie.md)
+- [4. prostokaty](2023-24/etap-3/zad4-prostokaty/wyjasnienie.md)
+- [5. wyrazenie](2023-24/etap-3/zad5-wyrazenie/wyjasnienie.md)
 
-### Etap III 2024/25
-| Nr | Tytuł |
-|---|---|
-| zad40 | Bieg |
-| zad41 | Ciąg |
-| zad42 | Skok |
-| zad43 | Woda |
+### 2024/25 — etap 1  ([treści](2024-25/etap-1/tresci.md))
+- [1. number of islands](2024-25/etap-1/zad1-number-of-islands/wyjasnienie.md)
+- [2. square flips](2024-25/etap-1/zad2-square-flips/wyjasnienie.md)
+- [3. uncrossed lines](2024-25/etap-1/zad3-uncrossed-lines/wyjasnienie.md)
+- [4. maximal dot product](2024-25/etap-1/zad4-maximal-dot-product/wyjasnienie.md)
 
-### Etap III 2023/24
-| Nr | Tytuł |
-|---|---|
-| zad44 | Ciąg arytmetyczny |
-| zad45 | Ogród z lustrami |
-| zad46 | Podciąg |
-| zad47 | Prostokąty |
-| zad48 | Wyrażenie |
+### 2024/25 — etap 3  ([treści](2024-25/etap-3/tresci.md))
+- [1. bieg](2024-25/etap-3/zad1-bieg/wyjasnienie.md)
+- [2. ciag](2024-25/etap-3/zad2-ciag/wyjasnienie.md)
+- [3. skok](2024-25/etap-3/zad3-skok/wyjasnienie.md)
+- [4. woda](2024-25/etap-3/zad4-woda/wyjasnienie.md)
 
-### Etap III 2022/23
-| Nr | Tytuł |
-|---|---|
-| zad49 | Sudoku |
-| zad50 | Przekątne |
-| zad51 | Przedziały |
-| zad52 | Rurociąg |
-| zad53 | Przelot |
+### 2025/26 — etap 1  ([treści](2025-26/etap-1/tresci.md))
+- [1. algebraf](2025-26/etap-1/zad1-algebraf/wyjasnienie.md)
+- [2. palindrom](2025-26/etap-1/zad2-palindrom/wyjasnienie.md)
+- [3. podzial](2025-26/etap-1/zad3-podzial/wyjasnienie.md)
+- [4. skoczek](2025-26/etap-1/zad4-skoczek/wyjasnienie.md)
 
-### Etap III 2020/21
-| Nr | Tytuł |
-|---|---|
-| zad54 | Last Digit |
-| zad55 | Odd Divisor |
-| zad56 | Największy substring |
-| zad57 | Ring |
-| zad58 | The OR Game |
+### 2025/26 — etap 3  ([treści](2025-26/etap-3/tresci.md))
+- [1. kwadrat magiczny](2025-26/etap-3/zad1-kwadrat-magiczny/wyjasnienie.md)
+- [2. liczby armstronga](2025-26/etap-3/zad2-liczby-armstronga/wyjasnienie.md)
+- [3. przesuwanka](2025-26/etap-3/zad3-przesuwanka/wyjasnienie.md)
+- [4. tautologia](2025-26/etap-3/zad4-tautologia/wyjasnienie.md)
 
-### Etap III 2018/19
-| Nr | Tytuł |
-|---|---|
-| zad59 | Ostatnia niezerowa cyfra silni |
-| zad60 | Super palindromy pierwsze |
-| zad61 | Cyfry pierwiastka |
-| zad62 | Kwadrat z największą liczbą punktów |
-| zad63 | Kolejne jedynki |
-| zad64 | Dekompresja |
-
-### Etap III 2017/18
-| Nr | Tytuł |
-|---|---|
-| zad65 | Liczby Armstronga – odwrócenie |
-| zad66 | Fibonacci – sumy fragmentów |
-| zad67 | Wspólna cyfra |
-| zad68 | Skoki po czynnikach pierwszych |
-| zad69 | Podział na liczby pierwsze |
-| zad70 | Najmniejsza nieosiągalna suma |
-
-Pominięte: etap III 2019/20 (odwołany – COVID); etap I 2017/18 i 2018/19 (według plików to matematyka).
+### 2026/27 — etap 1  ([treści](2026-27/etap-1/tresci.md))
+- [1. fraction](2026-27/etap-1/zad1-fraction/wyjasnienie.md)
+- [2. lamps](2026-27/etap-1/zad2-lamps/wyjasnienie.md)
+- [3. binary sequences](2026-27/etap-1/zad3-binary-sequences/wyjasnienie.md)
+- [4. trip](2026-27/etap-1/zad4-trip/wyjasnienie.md)
 
 ## Status i uwagi
-- **Python**: każde rozwiązanie przetestowano na przykładach z treści (a część dodatkowo brute-forcem).
-- **C++**: pliki napisano, ale **nie kompilowano ani nie testowano** (w środowisku autora brak `g++`). Mogą wymagać drobnych poprawek.
-- **PDF**: brak `pdflatex` – w `docs/` są tylko źródła `.tex` (`pdflatex docs/zadXX.tex`).
-- **Notebooki**: nie wygenerowano (opcjonalne).
-- Interpretacje niejednoznacznych treści: zad15 – samogłoski a,e,i,o,u,y; zad18 – różne *pozycje* ciągu 1,1,2,3,…; zad37 – `S/10 == n/10`; zad45 – leksykograficznie najmniejsza para; zad47 – przedziały mogą się stykać; zad67/68/70 – wejście zaczyna się od N.
-- Ograniczenia: zad22 (C++ do 18 cyfr), zad27 (czysty Python wolny dla 10^9), zad33 (dokładnie Held–Karp dla małych M, inaczej heurystyka), zad46 (C++ tylko wartości < 2^63).
-- Źródłowe PDF-y z treściami (`zrodla/`) nie są częścią repo.
+- **Python**: każde rozwiązanie uruchamiane na przykładzie (wynik widoczny w notebooku i w `wyjasnienie.md`); większość przykładów pochodzi z oryginalnych treści.
+- **C++**: pliki **nie były kompilowane ani testowane** (brak `g++` w środowisku autora) – mogą wymagać drobnych poprawek.
+- Pominięte: etap III 2019/20 (odwołany – COVID); etap I 2017/18 i 2018/19 (według plików to matematyka).
+- Niektóre treści są niejednoznaczne – przyjęte interpretacje opisano w sekcji „Uwagi” w `wyjasnienie.md` danego zadania (np. 2023/24 etap I zad. 3, 2022/23 etap I zad. 1, 2025/26 etap III zad. 2).
