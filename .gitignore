@@ -1,0 +1,32 @@
+# C++
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.so
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# LaTeX (PDF-y w docs/ są commitowane celowo)
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Edytory / system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Pobrane źródłowe PDF-y z treściami zadań
+zrodla/

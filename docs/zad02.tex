@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 02: Lamps\\\large Etap I, 2026/2027}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Aleja ma $N$ latarni ($3\le N\le100$), każda z 256 diod LED o mocy 1~W.
+Dane jest, ile diod w każdej latarni jest uszkodzonych ($\le 50$).
+Można wyłączyć latarnie, ale nie więcej niż dwie kolejne. Należy obliczyć
+maksymalne ograniczenie poboru mocy.
+
+\textbf{Przykład:} dla \texttt{10} i \texttt{28 20 30 20 29 28 21 30 20 18}
+wynikiem jest \texttt{1637}.
+
+\section*{Algorytm}
+Programowanie dynamiczne. Moc $i$-tej latarni to $m_i=256-u_i$ ($u_i$ --
+liczba uszkodzonych diod). Stan: $dp[j]$ -- maksymalna oszczędność, gdy
+ostatnie $j\in\{0,1,2\}$ latarni jest wyłączonych. Przejścia dla kolejnej latarni:
+\begin{align*}
+dp'[0] &= \max(dp[0],dp[1],dp[2]) &&\text{(latarnia włączona)}\\
+dp'[1] &= dp[0]+m_i &&\text{(wyłączona po włączonej)}\\
+dp'[2] &= dp[1]+m_i &&\text{(druga wyłączona z rzędu)}
+\end{align*}
+Początek: $dp=(0,-\infty,-\infty)$. Wynik: $\max_j dp[j]$.
+
+\section*{Złożoność}
+Czas $O(N)$, pamięć $O(1)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad02.cpp}, \texttt{python/zad02.py}.
+\end{document}

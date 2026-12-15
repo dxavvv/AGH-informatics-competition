@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 01: Fraction\\\large Etap I, 2026/2027}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest ułamek $\frac{L}{M}$ ($1\le L<M\le 100$). Należy znaleźć najmniejszy
+ułamek $\frac{A}{B}>\frac{L}{M}$, którego rozwinięcie dziesiętne ma dokładnie
+$P$ miejsc przed okresem i dokładnie $Q$ miejsc w okresie ($0\le P,Q\le 10$).
+Wynik ma być w postaci nieskracalnej.
+
+\textbf{Przykład:} dla \texttt{1 4} i \texttt{1 1} wynikiem jest \texttt{23 90}
+($0{,}2(5)$).
+
+\section*{Algorytm}
+\begin{itemize}
+  \item Każdy ułamek o preokresie $P$ i okresie $Q$ ma postać
+        $\frac{N}{D}$, gdzie $D=10^P(10^Q-1)$ (dla $Q=0$: $D=10^P$).
+  \item Najmniejsze $N$ spełniające $\frac{N}{D}>\frac{L}{M}$ to
+        $N=\lfloor LD/M\rfloor+1$.
+  \item Zwiększamy $N$, dopóki rozwinięcie nie ma \emph{dokładnie} $(P,Q)$:
+  \begin{itemize}
+    \item preokres równy $P$ (dla $P>0$) $\Leftrightarrow$ $10\nmid N$,
+    \item okres: niech $R=10^Q-1$, $B=R/\gcd(N,R)$. Wymagamy $B\ne1$
+          (inaczej ułamek jest skończony) oraz $B\nmid 10^d-1$ dla
+          każdego właściwego dzielnika $d\mid Q$, $d<Q$ (okres nie jest krótszy).
+  \end{itemize}
+  \item Wynik: $N/\gcd(N,D)$ oraz $D/\gcd(N,D)$.
+\end{itemize}
+Ponieważ przeglądamy kolejne $N$ rosnąco, pierwszy poprawny to najmniejszy ułamek.
+
+\section*{Złożoność}
+Pętla wykonuje się niewielką stałą liczbę razy (spora część $N$ jest poprawna);
+każdy krok to $O(\log D + d(Q)\cdot\log)$ operacji na dużych liczbach.
+Mianownik sięga ok.\ $10^{20}$, więc w C++ używamy \texttt{\_\_int128}.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad01.cpp}, \texttt{python/zad01.py}.
+\end{document}
