@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 38: Przesuwanka\\\large Etap III, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Układanka $4\times4$ (15 klocków i puste pole 0). W co najwyżej $k\le10$ ruchach ułożyć klocki tak, by suma czterech środkowych była liczbą pierwszą; spośród rozwiązań wybrać największą sumę. Brak rozwiązania: \texttt{0}.
+
+\textbf{Przykład:} z treści, $k=5\Rightarrow$ \texttt{47}.
+
+\section*{Algorytm}
+Układów osiągalnych w $\le k$ ruchach jest co najwyżej $\sum_{i\le k}3^i$ (puste pole ma $\le4$ sąsiadów, bez cofania $\le3$). BFS po warstwach z zapamiętywaniem odwiedzonych układów; dla każdego układu liczymy sumę środkowych klocków i zapamiętujemy największą pierwszą (sumy należą do $[10,54]$).
+
+\section*{Złożoność}
+$O(3^k)$ stanów, $k\le10$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad38.cpp}, \texttt{python/zad38.py}.
+\end{document}

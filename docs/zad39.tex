@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 39: Tautologia\\\large Etap III, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Wyrażenia logiczne ze zmiennymi \texttt{A}--\texttt{F}, operatorami \texttt{!}, \texttt{\&}, \texttt{\^{}} (xor), \texttt{|} i nawiasami. Priorytety malejąco: negacja, koniunkcja, xor, alternatywa; negacja prawostronna, reszta lewostronna. Dla $N\le10$ wyrażeń odpowiedzieć \texttt{TAK}, jeśli jest tautologią, inaczej \texttt{NIE}.
+
+\textbf{Przykład:} cztery wyrażenia z treści $\Rightarrow$ \texttt{TAK TAK NIE TAK}.
+
+\section*{Algorytm}
+Parser rekurencyjny odpowiadający gramatyce: $alt\to xor\,(|\,xor)^*$, $xor\to kon\,(\hat{}\,kon)^*$, $kon\to neg\,(\&\,neg)^*$, $neg\to !\,neg\mid(alt)\mid\text{zmienna}$. Zmienne to pierwsze $k$ liter alfabetu ($k$ = największa użyta litera). Sprawdzamy wszystkie $2^k\le64$ wartościowań.
+
+\section*{Złożoność}
+$O(2^k\cdot|w|)$ na wyrażenie.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad39.cpp}, \texttt{python/zad39.py}.
+\end{document}

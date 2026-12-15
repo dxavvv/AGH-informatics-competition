@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 42: Skok\\\large Etap III, 2024/2025}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Poprzeczkę można ustawić na wysokość $1..H$ ($150\le H\le250$); zawodnik ma co najwyżej $N<20$ nieudanych prób (zrzutek). Wyznaczyć minimalną liczbę skoków w najgorszym przypadku potrzebną do ustalenia maksymalnej pokonywalnej wysokości.
+
+\textbf{Przykład:} \texttt{200 2} $\Rightarrow$ \texttt{20}.
+
+\section*{Algorytm}
+To klasyczne zadanie o jajkach i piętrach. Niech $f(m,e)$ to liczba wysokości, które można rozróżnić $m$ skokami przy $e$ zrzutkach: $f(m,e)=f(m-1,e)+f(m-1,e-1)+1$, $f(0,\cdot)=f(\cdot,0)=0$. Szukamy najmniejszego $m$ z $f(m,N)\ge H$. Dla $N=2$: $m(m+1)/2\ge200\Rightarrow m=20$.
+
+\section*{Złożoność}
+$O(m\cdot N)$, $m\le H$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad42.cpp}, \texttt{python/zad42.py}.
+\end{document}

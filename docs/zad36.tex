@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 36: Kwadrat magiczny\\\large Etap III, 2025/2026}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest uszkodzony kwadrat magiczny $N\times N$ ($3\le N\le100$): ktoś zamienił miejscami wartości dwóch pól. Wypisać sumę współrzędnych (wiersz i kolumna, od 0) obu zamienionych pól.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{5}.
+
+\section*{Algorytm}
+Zamiana nie zmienia sumy wszystkich liczb, więc suma magiczna to $S=\text{suma}/N$. Liczymy sumy wierszy, kolumn i obu przekątnych; „złe'' linie to te z sumą $\ne S$. Każde zamienione pole leży na złej linii, więc kandydatów jest $O(N)$. Dla pary kandydatów o wartościach $u\ne v$ aktualizujemy sumy dotkniętych linii o $\pm(v-u)$ i sprawdzamy w $O(1)$, czy wszystkie złe linie są naprawione, a dotknięte linie mają sumę $S$.
+
+\section*{Złożoność}
+$O(N^2)$ na obliczenie sum plus $O(N^2)$ par kandydatów.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad36.cpp}, \texttt{python/zad36.py}.
+\end{document}

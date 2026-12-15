@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 41: Ciąg\\\large Etap III, 2024/2025}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest ciąg $N\le100$ liczb pierwszych z $[2,10^{18}]$. Podzielić go na kawałki (kolejne elementy) tak, by ich sumy tworzyły rosnący ciąg geometryczny o co najmniej 3 wyrazach. Gdy podziałów jest wiele, wybrać ten o najmniejszym ilorazie. Wypisać dwa pierwsze wyrazy ciągu lub \texttt{BRAK}.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{8 12} (ciąg 8, 12, 18, 27).
+
+\section*{Algorytm}
+Sumy prefiksowe są ściśle rosnące, więc po wyborze granic dwóch pierwszych kawałków ($a_1,a_2$) cały podział jest wyznaczony: kolejny wyraz to $a_k a_2/a_1$ (musi być całkowity), a jego koniec musi być sumą prefiksową (słownik sum). Sprawdzamy $O(N^2)$ par początkowych, każdą w $O(N\log N)$, i wybieramy najmniejszy iloraz $a_2/a_1$. Sumy sięgają $10^{20}$ -- w C++ \texttt{\_\_int128} oraz ostrożne porównywanie ułamków bez przepełnienia.
+
+\section*{Złożoność}
+$O(N^3\log N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad41.cpp}, \texttt{python/zad41.py}.
+\end{document}
