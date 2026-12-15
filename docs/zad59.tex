@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 59: Ostatnia niezerowa cyfra silni\\\large Etap III, 2018/2019}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dla $0\le n<10^{10}$ podać ostatnią niezerową cyfrę $n!$. Przykład: $10\to 8$.
+
+\section*{Algorytm}
+Niech $n!=10^b m$, $b=\sum_k\lfloor n/5^k\rfloor$. Dla $n\ge 2$ liczba $m$ jest parzysta, więc wystarczy znać $m \bmod 5$: $m\equiv H(n)\cdot 3^{b}\pmod 5$, gdzie $H(n)=(-1)^{\lfloor n/5\rfloor}(n \bmod 5)!\,H(\lfloor n/5\rfloor)$ (twierdzenie Wilsona). Cyfra to jedyna parzysta cyfra o tej reszcie mod 5.
+
+\section*{Złożoność}
+$O(\log n)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad59.cpp}, \texttt{python/zad59.py}.
+\end{document}

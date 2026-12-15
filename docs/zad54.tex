@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 54: Last Digit\\\large Etap III, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dla danej liczby $S\le 10^{18}$ znaleźć liczbę $X$ taką, że $X+\lfloor X/10\rfloor+\lfloor X/100\rfloor+\dots=S$. Jeśli takiej liczby nie ma, wypisać $-1$. Przykład: $1370\to 1234$.
+
+\section*{Algorytm}
+Funkcja $g(X)=\sum_k \lfloor X/10^k\rfloor$ jest ściśle rosnąca, więc rozwiązanie jest jedyne i znajdujemy je wyszukiwaniem binarnym w $[1,S]$; na końcu sprawdzamy $g(X)=S$.
+
+\section*{Złożoność}
+$O(\log S\cdot\log S)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad54.cpp}, \texttt{python/zad54.py}.
+\end{document}

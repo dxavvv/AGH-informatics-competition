@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 61: Cyfry pierwiastka\\\large Etap III, 2018/2019}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Obliczyć sumę $n$ pierwszych cyfr po przecinku liczby $\sqrt m$, $m\le 10^8$, $n<100$. Przykład: $m=2,n=4\to 11$ (cyfry 4142).
+
+\section*{Algorytm}
+Obliczamy $\lfloor\sqrt{m\cdot 10^{2n}}\rfloor$ liczbami wielocyfrowymi; ostatnie $n$ cyfr wyniku to szukane cyfry. W Pythonie: \texttt{math.isqrt}; w C++: pierwiastek „szkolny” cyfra po cyfrze.
+
+\section*{Złożoność}
+$O(n^2)$ operacji na cyfrach (C++), $O(n^2)$ (Python).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad61.cpp}, \texttt{python/zad61.py}.
+\end{document}

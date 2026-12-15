@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 69: Podział na liczby pierwsze\\\large Etap III, 2017/2018}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest napis binarny zaczynający się od 1 (długość $<255$). Policzyć sposoby jego podziału na kawałki będące zapisami binarnymi liczb pierwszych (długość kawałka $\le 32$, bez zer wiodących), tworzących ciąg ściśle rosnący. Przykład: \texttt{11111101}$\to 2$.
+
+\section*{Algorytm}
+Dla każdej pozycji znajdujemy kawałki (długość, wartość) będące liczbami pierwszymi. Programowanie dynamiczne po (koniec kawałka, wartość ostatniego kawałka): dołączamy kolejny kawałek o większej wartości. Wynik to suma stanów kończących się na końcu napisu.
+
+\section*{Złożoność}
+Stanów $O(32n)$, przejść $O(32)$ na stan: $O(32^2 n)$ plus testy pierwszości.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad69.cpp}, \texttt{python/zad69.py}.
+\end{document}

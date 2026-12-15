@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 65: Liczby Armstronga -- odwrócenie\\\large Etap III, 2017/2018}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dla $N$-cyfrowej liczby suma $N$-tych potęg jej cyfr jest też liczbą $N$-cyfrową. Dla danego wyniku $n<10^{11}$ znaleźć największą liczbę, która go daje. Przykład: $216\to 600$ (354, 543 i 600 dają 216).
+
+\section*{Algorytm}
+$N$ to liczba cyfr $n$. Suma nie zależy od kolejności cyfr, więc przeglądamy multizbiory $N$ cyfr (co najwyżej $\binom{N+9}{9}\approx 1{,}7\cdot 10^5$); z pasujących bierzemy cyfry ułożone malejąco (liczba bez zera wiodącego).
+
+\section*{Złożoność}
+$O\!\left(\binom{N+9}{9}\cdot N\right)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad65.cpp}, \texttt{python/zad65.py}.
+\end{document}

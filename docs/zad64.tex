@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 64: Dekompresja\\\large Etap III, 2018/2019}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Napis skompresowany zawiera fragmenty \texttt{[DX]}, gdzie $D$ to cyfra, a $X$ napis (może zawierać zagnieżdżone nawiasy), oznaczające $D$ powtórzeń $X$. Rozpakować napis. Przykład: \texttt{c[6ab]c}$\to$\texttt{cababababababc}.
+
+\section*{Algorytm}
+Rekurencyjny parser: sekwencja do napotkania \texttt{]}; po \texttt{[} czytamy cyfrę, rekurencyjnie sekwencję i powielamy ją.
+
+\section*{Złożoność}
+Liniowa względem długości wyniku.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad64.cpp}, \texttt{python/zad64.py}.
+\end{document}

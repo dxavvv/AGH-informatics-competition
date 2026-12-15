@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 55: Odd Divisor\\\large Etap III, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Niech $f(x)$ oznacza największy nieparzysty dzielnik $x$. Obliczyć $\sum_{x=1}^{N} f(x)$ dla $N\le 10^9$. Przykład: $7\to 21$.
+
+\section*{Algorytm}
+Dla nieparzystych $f(x)=x$, dla parzystych $f(2y)=f(y)$. Suma nieparzystych $\le N$ to $m^2$, gdzie $m=\lceil N/2\rceil$. Stąd $S(N)=m^2+S(\lfloor N/2\rfloor)$.
+
+\section*{Złożoność}
+$O(\log N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad55.cpp}, \texttt{python/zad55.py}.
+\end{document}

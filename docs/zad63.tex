@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 63: Kolejne jedynki\\\large Etap III, 2018/2019}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dla $n\le 2^{50}-1$ i $k\le 50$ znaleźć najmniejsze $m\ge n$, które w zapisie binarnym ma co najmniej $k$ kolejnych jedynek. Przykład: $5,2\to 6$.
+
+\section*{Algorytm}
+Jeśli $n$ już ma serię $k$ jedynek, wynik to $n$. W przeciwnym razie dla każdej pozycji $p$ ustawiamy bity $p..p+k-1$ na 1 i zerujemy niższe bity; spośród kandydatów $\ge n$ bierzemy minimum.
+
+\section*{Złożoność}
+$O(\log n)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad63.cpp}, \texttt{python/zad63.py}.
+\end{document}

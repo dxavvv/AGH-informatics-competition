@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 70: Najmniejsza nieosiągalna suma\\\large Etap III, 2017/2018}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dane $N\le 20$ liczb $S_i\le 10^5$. Znaleźć najmniejszą dodatnią liczbę całkowitą, której nie da się uzyskać jako sumy podzbioru. Przykład: $(5,1,2)\to 4$.
+
+\section*{Algorytm}
+Sortujemy rosnąco i trzymamy $cur$: wszystkie liczby $1..cur-1$ są osiągalne. Dla kolejnego $x\le cur$ osiągalne stają się $1..cur+x-1$ (czyli $cur\mathrel{+}=x$); gdy $x>cur$, wynikiem jest $cur$.
+
+\section*{Złożoność}
+$O(N\log N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad70.cpp}, \texttt{python/zad70.py}.
+\end{document}

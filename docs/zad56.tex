@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 56: Największy substring\\\large Etap III, 2020/2021}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dla napisu $s$ ($|s|\le 50$) wypisać leksykograficznie największy podciąg (powstały przez usunięcie dowolnych znaków). Przykład: \texttt{test}$\to$\texttt{tt}.
+
+\section*{Algorytm}
+Zachłannie: do wyniku trafia każdy znak, który jest $\ge$ wszystkim znakom na prawo od niego. Przechodzimy napis od końca, pamiętając największy dotąd znak.
+
+\section*{Złożoność}
+$O(|s|)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad56.cpp}, \texttt{python/zad56.py}.
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 62: Kwadrat z największą liczbą punktów\\\large Etap III, 2018/2019}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dane $N\le 10^5$ punktów (współrzędne do $10^6$ co do modułu, powtórzenia dozwolone) i bok $M\le 10^5$. Znaleźć maksymalną liczbę punktów w kwadracie $M\times M$ o bokach równoległych do osi (z brzegiem).
+
+\section*{Algorytm}
+Sortujemy punkty po $x$ i utrzymujemy okno $x_j-x_i\le M$. Punkt $(x,y)$ leży w kwadracie z dolnym bokiem $b$ iff $b\in[y-M,y]$. Po kompresji współrzędnych $y$ dodajemy $+1$ na przedziale w drzewie przedziałowym (dodawanie na przedziale, maksimum globalne); przy wyjściu z okna dodajemy $-1$.
+
+\section*{Złożoność}
+$O(N\log N)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad62.cpp}, \texttt{python/zad62.py}.
+\end{document}
