@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 47: Prostokąty\\\large Etap III, 2023/2024}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Prostokąt to $(a,b,h,w)$: podstawa $[a,b]$, wysokość $h$, koszt malowania $w$. Wybrać prostokąty o maksymalnej łącznej powierzchni, tak aby się nie zachodziły (styk w punkcie dozwolony) i łączny koszt był $\le K$. Wypisać liczbę i numery (od 0) wybranych.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{3, 0 2 3}.
+
+\section*{Algorytm}
+Sortujemy prostokąty po końcu $b$. $dp[i][c]$ -- maksymalna powierzchnia z pierwszych $i$ prostokątów przy koszcie $\le c$: $dp[i][c]=\max(dp[i-1][c],\ P_i+dp[p(i)][c-w_i])$, gdzie $P_i=(b_i-a_i)h_i$, a $p(i)$ -- liczba prostokątów kończących się nie później niż $a_i$ (znajdowana wyszukiwaniem binarnym). Koszt ograniczamy do $\min(K,\sum w)$. Wybór odtwarzamy wsteczne po tabeli.
+
+\section*{Złożoność}
+$O(N\cdot\min(K,\sum w))$ czasu i pamięci.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad47.cpp}, \texttt{python/zad47.py}.
+\end{document}

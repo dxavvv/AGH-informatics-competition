@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 51: Przedziały\\\large Etap III, 2022/2023}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Przedziały domknięte $[a_i,b_i]$ generuje funkcja \texttt{gen(X,Y)} (generator liniowy modulo $2^{32}$, $X,Y\in[5,10^6]$). Znaleźć przedział zawierający najwięcej innych przedziałów i wypisać ich liczbę.
+
+\textbf{Przykład:} \texttt{5 10} $\Rightarrow$ \texttt{3}.
+
+\section*{Algorytm}
+Przedział $j$ jest zawarty w $i$ wtedy i tylko wtedy, gdy $a_j\ge a_i$ i $b_j\le b_i$. Sortujemy przedziały malejąco po $a$ i przetwarzamy grupami o równym $a$; do drzewa Fenwicka (indeksowanego wartością $b$) dodajemy całą grupę, a potem dla każdego jej przedziału zliczamy dodane z $b_j\le b_i$ (minus 1 -- on sam). Identyczne przedziały liczą się jako zawarte.
+
+\section*{Złożoność}
+$O(X\log Y)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad51.cpp}, \texttt{python/zad51.py}.
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 44: Ciąg arytmetyczny\\\large Etap III, 2023/2024}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Dany jest ciąg $N\le100$ liczb wymiernych (ułamki nieskracalne) będących kolejnymi wyrazami ciągu arytmetycznego, z którego usunięto wyrazy z wnętrza. Odtworzyć usunięte wyrazy tak, by ciąg miał jak najmniej wyrazów.
+
+\textbf{Przykład:} \texttt{1/2, 3/5, 4/5, 9/10, 11/10, 7/5} $\Rightarrow$ 4 wyrazy: \texttt{7/10, 1/1, 6/5, 13/10}.
+
+\section*{Algorytm}
+Różnica $d$ ciągu dzieli każdą różnicę kolejnych danych wyrazów, a im większe $d$, tym mniej wyrazów. Zatem $d$ to NWD ułamków $|a_{i+1}-a_i|$ (pomijamy zerowe), liczone iteracyjnie wzorem $\gcd(p/q,\,r/s)=\gcd(p,r)/\operatorname{lcm}(q,s)$ dla ułamków nieskracalnych. Między $a_i$ i $a_{i+1}$ wstawiamy $|a_{i+1}-a_i|/d-1$ wyrazów $a_i+jd$ (lub $a_i-jd$). Ciąg stały: brak wstawień. Python używa \texttt{Fraction}; C++ ułamków w \texttt{\_\_int128}.
+
+\section*{Złożoność}
+$O(N+K)$ operacji na ułamkach ($K$ -- liczba odtworzonych wyrazów).
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad44.cpp}, \texttt{python/zad44.py}.
+\end{document}

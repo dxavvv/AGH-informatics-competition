@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 45: Ogród z lustrami\\\large Etap III, 2023/2024}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Ogród $N\times N$ ($N\le100$) z obustronnymi lustrami \texttt{/} i \texttt{\textbackslash} w środkach niektórych działek. Wejście od północy w lewym górnym rogu powinno widzieć wyjście od południa w prawym dolnym rogu. Ktoś przestawił jedno lustro (być może zmieniając kąt). Wskazać działkę, z której zabrać lustro, i działkę, na którą je położyć.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{0 4} oraz \texttt{1 3}.
+
+\section*{Algorytm}
+Promień śledzimy symulacją; stan to (komórka, kierunek). Dla każdego lustra $m$ (kandydata do zabrania) bez $m$: promień od wejścia do przodu (tor $F$) i od wyjścia wstecz (zbiór stanów, z których dochodzi się do wyjścia, jako stany ,,do przodu po odwróceniu kierunków). Lustro stawiamy w pustej komórce toru $F$ w jednej z dwóch orientacji, jeśli promień po odbiciu trafia w stan z tego zbioru (przycinanie); kandydata potwierdzamy pełną symulacją. Gdyby przycięty przebieg nic nie znalazł, wykonujemy przebieg bez przycinania. Z wielu możliwych par wybieramy leksykograficznie najmniejszą.
+
+\section*{Złożoność}
+Dla jednego lustra $O(L)$ (długość toru) plus weryfikacje $O(L)$ dla kilku kandydatów.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad45.cpp}, \texttt{python/zad45.py}.
+\end{document}

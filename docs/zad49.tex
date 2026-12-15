@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 49: Sudoku\\\large Etap III, 2022/2023}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+W poprawnym sudoku $9\times9$ zamieniono miejscami dwa małe kwadraty $3\times3$ (numerowane wierszami 1--9). Wskazać numery zamienionych kwadratów rosnąco.
+
+\textbf{Przykład:} z treści $\Rightarrow$ \texttt{5 9}.
+
+\section*{Algorytm}
+Par kwadratów jest $\binom92=36$. Dla każdej zamieniamy kwadraty i sprawdzamy poprawność sudoku (w każdym wierszu, kolumnie i kwadracie cyfry 1--9, maski bitowe); pierwsza poprawna para jest odpowiedzią.
+
+\section*{Złożoność}
+$36\cdot O(81)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad49.cpp}, \texttt{python/zad49.py}.
+\end{document}

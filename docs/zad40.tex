@@ -16,7 +16,7 @@ Graf nieskierowany ($V\le500$, $E\le5000$) z czasami przejścia $w$ minut. We wi
 \textbf{Przykład:} z treści $\Rightarrow$ \texttt{16.3}.
 
 \section*{Algorytm}
-Dijkstra na grafie stanów (wieś, flaga ,,napój wypity). Wchodząc do wsi o numerze podzielnym przez 7 ustawiamy flagę. Krawędź kosztuje $w$ (z flagą) lub $10w$ (bez), liczone w dziesiątych częściach minuty -- arytmetyka całkowita bez błędów zmiennoprzecinkowych. Wynik: $\min(dist[t][0],dist[t][1])/10$ z jedną cyfrą po przecinku.
+Dijkstra na grafie stanów (wieś, flaga ,,napój wypity''). Wchodząc do wsi o numerze podzielnym przez 7 ustawiamy flagę. Krawędź kosztuje $w$ (z flagą) lub $10w$ (bez), liczone w dziesiątych częściach minuty -- arytmetyka całkowita bez błędów zmiennoprzecinkowych. Wynik: $\min(dist[t][0],dist[t][1])/10$ z jedną cyfrą po przecinku.
 
 \section*{Złożoność}
 $O(E\log V)$.

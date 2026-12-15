@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+
+\title{Zadanie 50: Przekątne\\\large Etap III, 2022/2023}
+\date{}
+\begin{document}
+\maketitle
+
+\section*{Treść zadania}
+Ciąg: $A_1=A_2=1$, $A_n=(A_{n-2}\bmod10)+A_{n-1}$. Tablicę $N\times N$ ($N\le40$) wypełniamy kolejnymi wyrazami po spirali zgodnej z ruchem wskazówek zegara od lewego górnego rogu, począwszy od wyrazu $P\le10$. Wypisać sumę elementów leżących na obu przekątnych.
+
+\textbf{Przykład:} $N=3$, $P=7\Rightarrow$ \texttt{159}.
+
+\section*{Algorytm}
+Generujemy $N^2$ wyrazów od numeru $P$ i wpisujemy je po spirali, utrzymując cztery granice (góra, dół, lewo, prawo). Sumujemy $t[i][i]+t[i][N-1-i]$; dla nieparzystego $N$ środek liczy się raz (odejmujemy go raz).
+
+\section*{Złożoność}
+$O(N^2)$.
+
+\section*{Implementacja}
+Pliki: \texttt{cpp/zad50.cpp}, \texttt{python/zad50.py}.
+\end{document}
